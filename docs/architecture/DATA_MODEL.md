@@ -1,12 +1,12 @@
 # TORQMETRA — DATA MODEL
 
-**Document:** `DATA_MODEL.md`  
-**Project:** TORQMETRA  
-**Product:** Global Automotive Intelligence Platform  
-**Version:** 0.1 — Initial Data Modeling Draft  
-**Status:** Draft for Review  
-**Database Baseline:** PostgreSQL  
-**ORM Baseline:** Drizzle ORM  
+**Document:** `DATA_MODEL.md`
+**Project:** TORQMETRA
+**Product:** Global Automotive Intelligence Platform
+**Version:** 0.1 — Initial Data Modeling Draft
+**Status:** Draft for Review
+**Database Baseline:** PostgreSQL
+**ORM Baseline:** Drizzle ORM
 
 ---
 
@@ -15,6 +15,8 @@
 ## 1.1. Purpose
 
 `DATA_MODEL.md` mendefinisikan bagaimana seluruh informasi TORQMETRA disusun, disimpan, dihubungkan, dan dikelola di dalam database.
+
+> **Backend Database Ownership:** Seluruh skema Drizzle ORM dan migrasi PostgreSQL dimiliki dan dikelola oleh backend (`apps/api/` pada workstream `backend`). Frontend (`apps/web/`) tidak pernah mengakses database secara langsung. Keputusan physical schema PostgreSQL (`DM-OD-19`, satu schema `public` vs multi-schema) tetap terbuka dan belum diputuskan.
 
 Dokumen ini menerjemahkan kebutuhan produk dalam `PRD.md`, pembagian domain dalam `ARCHITECTURE.md`, serta keputusan teknologi dalam `TECH_STACK.md` menjadi rancangan struktur data yang dapat digunakan sebagai acuan implementasi backend.
 
@@ -44,10 +46,10 @@ Tujuan akhirnya adalah menghasilkan data model yang terstruktur, konsisten, dapa
 | `ARCHITECTURE.md` | Menentukan batas domain, kepemilikan data, dan hubungan antarbagian sistem. |
 | `TECH_STACK.md` | Menentukan teknologi database dan ORM yang digunakan. |
 | `DATA_MODEL.md` | Mendefinisikan struktur dan hubungan data secara terperinci. |
-| `API_SPEC.md` | Menggunakan data model sebagai dasar kontrak request dan response API. |
-| `SECURITY.md` | Menetapkan perlindungan, hak akses, dan pengelolaan data sensitif. |
-| `TESTING.md` | Menggunakan rancangan data sebagai dasar pengujian integritas dan validasi. |
-| `DEPLOYMENT.md` | Menjadi acuan kebutuhan database, backup, dan pengelolaan data di lingkungan deployment. |
+| `API_SPECIFICATION.md` | Menggunakan data model sebagai dasar kontrak request dan response API. |
+| `SECURITY_ARCHITECTURE.md` | Menetapkan perlindungan, hak akses, dan pengelolaan data sensitif. |
+| `TESTING_STRATEGY.md` | Menggunakan rancangan data sebagai dasar pengujian integritas dan validasi. |
+| `DEPLOYMENT_OPERATIONS.md` | Menjadi acuan kebutuhan database, backup, dan pengelolaan data di lingkungan deployment. |
 
 Apabila kebutuhan fitur belum didukung oleh rancangan data, hal tersebut harus ditinjau sebelum masuk ke implementasi. Jangan mengubah kebutuhan produk secara diam-diam hanya karena struktur database belum mendukungnya.
 
@@ -393,11 +395,11 @@ Hubungan yang lebih kompleks, seperti riwayat kepemilikan manufacturer-brand, da
 
 Dokumen ini tidak menggantikan dokumen berikut:
 
-- `API_SPEC.md` untuk endpoint, request, response, dan kontrak integrasi.
-- `SECURITY.md` untuk implementasi keamanan, autentikasi, otorisasi, dan perlindungan data.
-- `TESTING.md` untuk skenario dan strategi pengujian.
-- `DEPLOYMENT.md` untuk konfigurasi operasional database dan infrastruktur.
-- `IMPLEMENTATION_PLAN.md` untuk urutan pengerjaan fitur dan tahapan implementasi.
+- `API_SPECIFICATION.md` untuk endpoint, request, response, dan kontrak integrasi.
+- `SECURITY_ARCHITECTURE.md` untuk implementasi keamanan, autentikasi, otorisasi, dan perlindungan data.
+- `TESTING_STRATEGY.md` untuk skenario dan strategi pengujian.
+- `DEPLOYMENT_OPERATIONS.md` untuk konfigurasi operasional database dan infrastruktur.
+- `GitHub Issues/Projects & PRD.md` untuk urutan pengerjaan fitur dan tahapan implementasi.
 
 Rancangan database tetap harus memperhatikan kebutuhan dokumen tersebut, tetapi detail implementasinya dibahas pada dokumen masing-masing.
 
@@ -445,7 +447,7 @@ Keputusan pada bagian ini menjadi fondasi bagi pembahasan detail entitas, atribu
 
 ---
 
-**SECTION STATUS:** Draft for Review  
+**SECTION STATUS:** Draft for Review
 **NEXT SECTION:** 02 — Identity & Access Data Model
 
 **Core Principle:**
@@ -456,9 +458,9 @@ TORQMETRA harus memiliki struktur data yang menjaga identitas kendaraan tetap ak
 
 # 02. IDENTITY & ACCESS DATA MODEL
 
-**Document:** `DATA_MODEL.md`  
-**Section:** 02 — Identity & Access Data Model  
-**Domain:** Identity, Authentication, Authorization & Access Management  
+**Document:** `DATA_MODEL.md`
+**Section:** 02 — Identity & Access Data Model
+**Domain:** Identity, Authentication, Authorization & Access Management
 **Status:** Draft for Review
 
 ---
@@ -625,7 +627,7 @@ Seluruh data personal dan aktivitas pengguna mengacu pada identifier dari entita
 | `deactivated` | Akun dinonaktifkan. |
 | `pending_deletion` | Permintaan penghapusan sedang diproses. |
 
-Status akhir penghapusan dan penanganan record yang perlu dipertahankan untuk audit mengikuti kebijakan retensi dan privasi di `SECURITY.md`.
+Status akhir penghapusan dan penanganan record yang perlu dipertahankan untuk audit mengikuti kebijakan retensi dan privasi di `SECURITY_ARCHITECTURE.md`.
 
 **Business Rules:**
 - Setiap akun memiliki identifier internal yang unik.
@@ -732,7 +734,7 @@ Entitas ini menyimpan informasi kredensial yang dikelola langsung oleh TORQMETRA
 - Credential hanya digunakan untuk identitas yang memang menggunakan autentikasi password.
 - Google OAuth tidak memerlukan penyimpanan password Google di database TORQMETRA.
 - Perubahan password harus dapat dicatat sebagai aktivitas keamanan.
-- Password hash dan proses verifikasi mengikuti standar dalam `SECURITY.md`.
+- Password hash dan proses verifikasi mengikuti standar dalam `SECURITY_ARCHITECTURE.md`.
 
 ### 2.4.3. Authentication Methods
 
@@ -777,7 +779,7 @@ Entitas ini merepresentasikan sesi autentikasi pengguna setelah login berhasil.
 - Sesi yang expired atau revoked tidak boleh digunakan.
 - Pengguna harus dapat mengakhiri sesi yang tidak lagi digunakan sesuai fitur account security.
 - Token sesi mentah tidak disimpan di database.
-- Masa berlaku dan kebijakan rotasi sesi ditentukan pada `SECURITY.md`.
+- Masa berlaku dan kebijakan rotasi sesi ditentukan pada `SECURITY_ARCHITECTURE.md`.
 
 ### 2.5.2. Identity Challenges
 
@@ -811,7 +813,7 @@ Tabel ini menangani kebutuhan verifikasi dan pemulihan akun melalui kode atau to
 - Nilai kode atau token asli tidak disimpan sebagai plaintext.
 - Challenge yang kedaluwarsa harus ditolak.
 
-Detail proteksi brute force, rate limiting, dan metode penyimpanan secret dibahas dalam `SECURITY.md`.
+Detail proteksi brute force, rate limiting, dan metode penyimpanan secret dibahas dalam `SECURITY_ARCHITECTURE.md`.
 
 ---
 
@@ -1315,7 +1317,7 @@ Aturan integritas utama untuk domain Identity & Access:
 
 Foreign key harus digunakan untuk menjaga relasi. Penghapusan entitas identitas dan akses tidak boleh secara otomatis menghilangkan catatan audit yang perlu dipertahankan.
 
-Strategi cascade, restrict, soft delete, anonymization, dan retensi akan ditetapkan bersama kebutuhan `SECURITY.md` dan bagian data lifecycle.
+Strategi cascade, restrict, soft delete, anonymization, dan retensi akan ditetapkan bersama kebutuhan `SECURITY_ARCHITECTURE.md` dan bagian data lifecycle.
 
 ---
 
@@ -1376,10 +1378,10 @@ Future expansion tidak berarti seluruh entitas tambahan harus dibuat atau diakti
 `DATA_MODEL.md` mendefinisikan struktur data secara konseptual dan logis.
 
 Detail berikut akan dibahas pada dokumen lain:
-- Teknik hashing, token lifecycle, dan session security: `SECURITY.md`.
-- Endpoint registrasi, login, logout, dan account recovery: `API_SPEC.md`.
-- Implementasi middleware dan policy authorization: `SECURITY.md` dan `API_SPEC.md`.
-- Matriks pengujian autentikasi dan hak akses: `TESTING.md`.
+- Teknik hashing, token lifecycle, dan session security: `SECURITY_ARCHITECTURE.md`.
+- Endpoint registrasi, login, logout, dan account recovery: `API_SPECIFICATION.md`.
+- Implementasi middleware dan policy authorization: `SECURITY_ARCHITECTURE.md` dan `API_SPECIFICATION.md`.
+- Matriks pengujian autentikasi dan hak akses: `TESTING_STRATEGY.md`.
 
 ---
 
@@ -1411,11 +1413,11 @@ Sebelum melanjutkan ke domain berikutnya, keputusan berikut perlu ditinjau.
 - Kebijakan retensi dan penghapusan akun.
 - Ruang lingkup akses developer/tester pada setiap environment.
 
-Hal-hal tersebut harus diselaraskan dengan Open Decisions pada PRD dan pembahasan `SECURITY.md`. Jangan menetapkan angka kuota, harga, atau masa berlaku paket sebelum keputusan produk disepakati.
+Hal-hal tersebut harus diselaraskan dengan Open Decisions pada PRD dan pembahasan `SECURITY_ARCHITECTURE.md`. Jangan menetapkan angka kuota, harga, atau masa berlaku paket sebelum keputusan produk disepakati.
 
 ---
 
-**SECTION STATUS:** Draft for Review  
+**SECTION STATUS:** Draft for Review
 **NEXT SECTION:** 03 — Automotive Catalog & Vehicle Identity
 
 **Core Principle:**
@@ -1426,9 +1428,9 @@ Identity & Access TORQMETRA harus memastikan setiap pengguna memiliki identitas 
 
 # 03. AUTOMOTIVE CATALOG & VEHICLE IDENTITY DATA MODEL
 
-**Document:** `DATA_MODEL.md`  
-**Section:** 03 — Automotive Catalog & Vehicle Identity  
-**Domain:** Automotive Encyclopedia  
+**Document:** `DATA_MODEL.md`
+**Section:** 03 — Automotive Catalog & Vehicle Identity
+**Domain:** Automotive Encyclopedia
 **Status:** Draft for Review
 
 ---
@@ -2578,7 +2580,7 @@ Keputusan tersebut harus tetap mengacu pada kebutuhan katalog dan bukti dari sum
 
 ---
 
-**SECTION STATUS:** Draft for Review  
+**SECTION STATUS:** Draft for Review
 **NEXT SECTION:** 04 — Vehicle Specifications & Technical Attributes
 
 **Core Principle:**
@@ -2589,9 +2591,9 @@ Automotive Catalog TORQMETRA harus memiliki identitas kendaraan yang konsisten d
 
 # 04. VEHICLE SPECIFICATIONS & TECHNICAL ATTRIBUTES DATA MODEL
 
-**Document:** `DATA_MODEL.md`  
-**Section:** 04 — Vehicle Specifications & Technical Attributes  
-**Domain:** Automotive Encyclopedia  
+**Document:** `DATA_MODEL.md`
+**Section:** 04 — Vehicle Specifications & Technical Attributes
+**Domain:** Automotive Encyclopedia
 **Status:** Draft for Review
 
 ---
@@ -2839,7 +2841,7 @@ Tabel ini menyimpan daftar satuan yang digunakan oleh TORQMETRA.
 | Energy | Kilowatt-hour | kWh |
 | Pressure | Bar | bar |
 | Pressure | Kilopascal | kPa |
-| Angle | Degree | ° |
+| Angle | Degree | Â° |
 | Time | Second | s |
 
 Contoh tersebut bukan daftar satuan yang lengkap.
@@ -3501,9 +3503,9 @@ Dimensi merupakan bagian penting untuk memahami ukuran kendaraan dan kebutuhan p
 | `vehicle_front_overhang` | Front Overhang | Numeric | mm |
 | `vehicle_rear_overhang` | Rear Overhang | Numeric | mm |
 | `vehicle_ground_clearance` | Ground Clearance | Numeric | mm |
-| `vehicle_approach_angle` | Approach Angle | Numeric | ° |
-| `vehicle_departure_angle` | Departure Angle | Numeric | ° |
-| `vehicle_breakover_angle` | Breakover Angle | Numeric | ° |
+| `vehicle_approach_angle` | Approach Angle | Numeric | Â° |
+| `vehicle_departure_angle` | Departure Angle | Numeric | Â° |
+| `vehicle_breakover_angle` | Breakover Angle | Numeric | Â° |
 
 Atribut tersebut diterapkan sesuai jenis kendaraan dan kebutuhan informasi yang tersedia.
 
@@ -4135,7 +4137,7 @@ Section 04 menetapkan bagaimana spesifikasi teknis direpresentasikan. Bagian ber
 
 ---
 
-**SECTION STATUS:** Draft for Review  
+**SECTION STATUS:** Draft for Review
 **NEXT SECTION:** 05 — Data Sources, Provenance & Verification
 
 **Core Principle:**
@@ -4146,9 +4148,9 @@ Setiap spesifikasi kendaraan TORQMETRA harus disimpan dengan struktur teknis yan
 
 # 05. DATA SOURCES, PROVENANCE & VERIFICATION DATA MODEL
 
-**Document:** `DATA_MODEL.md`  
-**Section:** 05 — Data Sources, Provenance & Verification  
-**Domain:** Automotive Encyclopedia & Administration  
+**Document:** `DATA_MODEL.md`
+**Section:** 05 — Data Sources, Provenance & Verification
+**Domain:** Automotive Encyclopedia & Administration
 **Status:** Draft for Review
 
 ---
@@ -5451,7 +5453,7 @@ Section 05 menjadi lapisan pendukung bagi data kendaraan dan informasi lain yang
 
 ---
 
-**SECTION STATUS:** Draft for Review  
+**SECTION STATUS:** Draft for Review
 **NEXT SECTION:** 06 — Media, Documents & 3D Asset Data
 
 **Core Principle:**
@@ -5462,9 +5464,9 @@ Setiap informasi penting TORQMETRA harus memiliki asal-usul yang dapat ditelusur
 
 # 06. MEDIA, DOCUMENTS & 3D ASSET DATA MODEL
 
-**Document:** `DATA_MODEL.md`  
-**Section:** 06 — Media, Documents & 3D Asset Data  
-**Domains:** Automotive Encyclopedia, Interactive 3D Vehicle Experience & Shared Asset Management  
+**Document:** `DATA_MODEL.md`
+**Section:** 06 — Media, Documents & 3D Asset Data
+**Domains:** Automotive Encyclopedia, Interactive 3D Vehicle Experience & Shared Asset Management
 **Status:** Draft for Review
 
 ---
@@ -5569,7 +5571,7 @@ Perbedaan dua konsep ini sangat penting.
 | Media Asset | Identitas logis sebuah aset digital. | Foto depan Honda Civic FL5. |
 | Asset Version | Versi tertentu dari aset tersebut. | Revisi gambar versi 2. |
 | Asset File | File fisik yang disimpan. | `civic-fl5-front.webp`. |
-| Asset Derivative | Hasil pemrosesan dari file asli. | Thumbnail 400 × 300 px. |
+| Asset Derivative | Hasil pemrosesan dari file asli. | Thumbnail 400 Ã— 300 px. |
 | Asset Attachment | Hubungan aset dengan entitas tertentu. | Foto yang ditampilkan pada halaman kendaraan. |
 
 Satu Media Asset dapat memiliki beberapa Asset Version. Setiap version dapat mempunyai file asli dan beberapa derivative.
@@ -6362,35 +6364,35 @@ Contoh struktur konseptual:
 
 ```text
 torqmetra-assets/
-├── catalog/
-│   ├── brands/
-│   ├── vehicles/
-│   │   ├── images/
-│   │   ├── diagrams/
-│   │   └── documents/
-│   └── components/
-│
-├── 3d/
-│   ├── vehicles/
-│   │   ├── exterior/
-│   │   ├── interior/
-│   │   └── components/
-│   ├── textures/
-│   └── previews/
-│
-├── content/
-│   ├── editorial/
-│   ├── learning/
-│   └── help/
-│
-├── user-uploads/
-│   ├── private/
-│   └── temporary/
-│
-└── derivatives/
-    ├── thumbnails/
-    ├── optimized-images/
-    └── previews/
+â”œâ”€â”€ catalog/
+â”‚   â”œâ”€â”€ brands/
+â”‚   â”œâ”€â”€ vehicles/
+â”‚   â”‚   â”œâ”€â”€ images/
+â”‚   â”‚   â”œâ”€â”€ diagrams/
+â”‚   â”‚   â””â”€â”€ documents/
+â”‚   â””â”€â”€ components/
+â”‚
+â”œâ”€â”€ 3d/
+â”‚   â”œâ”€â”€ vehicles/
+â”‚   â”‚   â”œâ”€â”€ exterior/
+â”‚   â”‚   â”œâ”€â”€ interior/
+â”‚   â”‚   â””â”€â”€ components/
+â”‚   â”œâ”€â”€ textures/
+â”‚   â””â”€â”€ previews/
+â”‚
+â”œâ”€â”€ content/
+â”‚   â”œâ”€â”€ editorial/
+â”‚   â”œâ”€â”€ learning/
+â”‚   â””â”€â”€ help/
+â”‚
+â”œâ”€â”€ user-uploads/
+â”‚   â”œâ”€â”€ private/
+â”‚   â””â”€â”€ temporary/
+â”‚
+â””â”€â”€ derivatives/
+    â”œâ”€â”€ thumbnails/
+    â”œâ”€â”€ optimized-images/
+    â””â”€â”€ previews/
 ```
 
 Struktur tersebut merupakan organisasi logis untuk kebutuhan pengelolaan aset. Implementasi aktual dapat menggunakan container, bucket, collection, atau namespace sesuai storage adapter.
@@ -6609,7 +6611,7 @@ Section 06 mengelola aset digital sebagai sumber daya platform. Modul yang mengg
 
 ---
 
-**SECTION STATUS:** Draft for Review  
+**SECTION STATUS:** Draft for Review
 **NEXT SECTION:** 07 — Global Explorer & Geographical Data
 
 **Core Principle:**
@@ -9378,7 +9380,7 @@ Keputusan utama Section 08:
 14. Perhitungan simulator tetap menjadi tanggung jawab deterministic calculation engine.
 15. Kualitas AI harus dievaluasi melalui test dataset, evaluation run, hasil pengujian, dan feedback.
 
-**Hasil akhir yang diharapkan:** TORQMETRA memiliki fondasi data AI yang mampu mengelola percakapan, konteks, pemrosesan gambar, retrieval pengetahuan, sumber jawaban, evaluasi kualitas, dan keamanan secara terstruktur. AI dapat membantu pengguna memahami dunia otomotif tanpa mengorbankan akurasi data, transparansi sumber, dan batas tanggung jawab setiap modul. 
+**Hasil akhir yang diharapkan:** TORQMETRA memiliki fondasi data AI yang mampu mengelola percakapan, konteks, pemrosesan gambar, retrieval pengetahuan, sumber jawaban, evaluasi kualitas, dan keamanan secara terstruktur. AI dapat membantu pengguna memahami dunia otomotif tanpa mengorbankan akurasi data, transparansi sumber, dan batas tanggung jawab setiap modul.
 
 # DATA_MODEL.md
 # 09. VEHICLE COMPARISON & SIMULATOR DATA MODEL
@@ -15801,7 +15803,7 @@ Contoh:
 | Speed | km/h, mph |
 | Distance | km, mi |
 | Tire pressure | bar, kPa, psi |
-| Temperature | °C, °F |
+| Temperature | Â°C, Â°F |
 | Fuel volume | L, US gal |
 | Battery capacity | kWh |
 
@@ -20640,103 +20642,103 @@ Setiap domain memiliki tabel dan tanggung jawab masing-masing, tetapi seluruh do
 
 ```text
 TORQMETRA DATABASE
-│
-├── 01. IDENTITY & ACCESS
-│   ├── Users
-│   ├── Identities
-│   ├── Credentials
-│   ├── Sessions
-│   ├── Roles & Permissions
-│   └── Plans & Entitlements
-│
-├── 02. AUTOMOTIVE CATALOG
-│   ├── Manufacturers
-│   ├── Brands
-│   ├── Models
-│   ├── Generations
-│   ├── Variants
-│   ├── Configurations
-│   └── Markets
-│
-├── 03. VEHICLE SPECIFICATIONS
-│   ├── Specification Definitions
-│   ├── Measurements & Units
-│   ├── Components
-│   ├── Powertrain
-│   ├── Performance
-│   └── Vehicle Features
-│
-├── 04. PROVENANCE & VERIFICATION
-│   ├── Data Sources
-│   ├── Documents
-│   ├── Evidence
-│   ├── Verification
-│   ├── Conflicts
-│   └── Data Quality
-│
-├── 05. MEDIA & 3D ASSETS
-│   ├── Media Assets
-│   ├── Asset Versions
-│   ├── Files
-│   ├── Attachments
-│   ├── Rights
-│   └── 3D Profiles
-│
-├── 06. GLOBAL EXPLORER
-│   ├── Countries & Regions
-│   ├── Brand Geography
-│   ├── Facilities
-│   ├── Automotive Markets
-│   └── Racing Circuits
-│
-├── 07. AI INTELLIGENCE
-│   ├── AI Requests
-│   ├── Conversations
-│   ├── Context
-│   ├── Knowledge Retrieval
-│   ├── AI Responses
-│   └── AI Source References
-│
-├── 08. COMPARISON & SIMULATOR
-│   ├── Vehicle Comparisons
-│   ├── Comparison Results
-│   ├── Simulation Sessions
-│   ├── Calculation Models
-│   ├── Execution Runs
-│   ├── Simulation Results
-│   └── Telemetry & Replays
-│
-├── 09. USER WORKSPACE
-│   ├── Personal Garage
-│   ├── Collections
-│   ├── Bookmarks
-│   ├── Saved Activities
-│   ├── Notes
-│   └── Notifications
-│
-├── 10. MAINTENANCE & MODIFICATION
-│   ├── Maintenance Programs
-│   ├── Maintenance Records
-│   ├── Reminders
-│   ├── Aftermarket Components
-│   ├── Compatibility
-│   └── Modification Builds
-│
-├── 11. LEARNING & CONTENT
-│   ├── Learning Categories
-│   ├── Learning Paths
-│   ├── Learning Content
-│   ├── Glossary
-│   └── Editorial Content
-│
-└── 12. ADMINISTRATION & OPERATIONS
-    ├── Content Administration
-    ├── Feedback Management
-    ├── Notification Dispatch
-    ├── Platform Configuration
-    ├── Audit
-    ├── Governance
-    └── Background Jobs & Incidents
+â”‚
+â”œâ”€â”€ 01. IDENTITY & ACCESS
+â”‚   â”œâ”€â”€ Users
+â”‚   â”œâ”€â”€ Identities
+â”‚   â”œâ”€â”€ Credentials
+â”‚   â”œâ”€â”€ Sessions
+â”‚   â”œâ”€â”€ Roles & Permissions
+â”‚   â””â”€â”€ Plans & Entitlements
+â”‚
+â”œâ”€â”€ 02. AUTOMOTIVE CATALOG
+â”‚   â”œâ”€â”€ Manufacturers
+â”‚   â”œâ”€â”€ Brands
+â”‚   â”œâ”€â”€ Models
+â”‚   â”œâ”€â”€ Generations
+â”‚   â”œâ”€â”€ Variants
+â”‚   â”œâ”€â”€ Configurations
+â”‚   â””â”€â”€ Markets
+â”‚
+â”œâ”€â”€ 03. VEHICLE SPECIFICATIONS
+â”‚   â”œâ”€â”€ Specification Definitions
+â”‚   â”œâ”€â”€ Measurements & Units
+â”‚   â”œâ”€â”€ Components
+â”‚   â”œâ”€â”€ Powertrain
+â”‚   â”œâ”€â”€ Performance
+â”‚   â””â”€â”€ Vehicle Features
+â”‚
+â”œâ”€â”€ 04. PROVENANCE & VERIFICATION
+â”‚   â”œâ”€â”€ Data Sources
+â”‚   â”œâ”€â”€ Documents
+â”‚   â”œâ”€â”€ Evidence
+â”‚   â”œâ”€â”€ Verification
+â”‚   â”œâ”€â”€ Conflicts
+â”‚   â””â”€â”€ Data Quality
+â”‚
+â”œâ”€â”€ 05. MEDIA & 3D ASSETS
+â”‚   â”œâ”€â”€ Media Assets
+â”‚   â”œâ”€â”€ Asset Versions
+â”‚   â”œâ”€â”€ Files
+â”‚   â”œâ”€â”€ Attachments
+â”‚   â”œâ”€â”€ Rights
+â”‚   â””â”€â”€ 3D Profiles
+â”‚
+â”œâ”€â”€ 06. GLOBAL EXPLORER
+â”‚   â”œâ”€â”€ Countries & Regions
+â”‚   â”œâ”€â”€ Brand Geography
+â”‚   â”œâ”€â”€ Facilities
+â”‚   â”œâ”€â”€ Automotive Markets
+â”‚   â””â”€â”€ Racing Circuits
+â”‚
+â”œâ”€â”€ 07. AI INTELLIGENCE
+â”‚   â”œâ”€â”€ AI Requests
+â”‚   â”œâ”€â”€ Conversations
+â”‚   â”œâ”€â”€ Context
+â”‚   â”œâ”€â”€ Knowledge Retrieval
+â”‚   â”œâ”€â”€ AI Responses
+â”‚   â””â”€â”€ AI Source References
+â”‚
+â”œâ”€â”€ 08. COMPARISON & SIMULATOR
+â”‚   â”œâ”€â”€ Vehicle Comparisons
+â”‚   â”œâ”€â”€ Comparison Results
+â”‚   â”œâ”€â”€ Simulation Sessions
+â”‚   â”œâ”€â”€ Calculation Models
+â”‚   â”œâ”€â”€ Execution Runs
+â”‚   â”œâ”€â”€ Simulation Results
+â”‚   â””â”€â”€ Telemetry & Replays
+â”‚
+â”œâ”€â”€ 09. USER WORKSPACE
+â”‚   â”œâ”€â”€ Personal Garage
+â”‚   â”œâ”€â”€ Collections
+â”‚   â”œâ”€â”€ Bookmarks
+â”‚   â”œâ”€â”€ Saved Activities
+â”‚   â”œâ”€â”€ Notes
+â”‚   â””â”€â”€ Notifications
+â”‚
+â”œâ”€â”€ 10. MAINTENANCE & MODIFICATION
+â”‚   â”œâ”€â”€ Maintenance Programs
+â”‚   â”œâ”€â”€ Maintenance Records
+â”‚   â”œâ”€â”€ Reminders
+â”‚   â”œâ”€â”€ Aftermarket Components
+â”‚   â”œâ”€â”€ Compatibility
+â”‚   â””â”€â”€ Modification Builds
+â”‚
+â”œâ”€â”€ 11. LEARNING & CONTENT
+â”‚   â”œâ”€â”€ Learning Categories
+â”‚   â”œâ”€â”€ Learning Paths
+â”‚   â”œâ”€â”€ Learning Content
+â”‚   â”œâ”€â”€ Glossary
+â”‚   â””â”€â”€ Editorial Content
+â”‚
+â””â”€â”€ 12. ADMINISTRATION & OPERATIONS
+    â”œâ”€â”€ Content Administration
+    â”œâ”€â”€ Feedback Management
+    â”œâ”€â”€ Notification Dispatch
+    â”œâ”€â”€ Platform Configuration
+    â”œâ”€â”€ Audit
+    â”œâ”€â”€ Governance
+    â””â”€â”€ Background Jobs & Incidents
 ```
 
 Diagram ini merupakan pengelompokan logis. Diagram ini tidak memaksakan bahwa setiap kelompok harus menggunakan PostgreSQL schema yang terpisah.
@@ -22200,38 +22202,38 @@ Contoh pengelompokan:
 
 ```text
 database/
-│
-├── schema/
-│   ├── identity/
-│   ├── automotive-catalog/
-│   ├── vehicle-specifications/
-│   ├── provenance/
-│   ├── media-assets/
-│   ├── global-explorer/
-│   ├── ai-intelligence/
-│   ├── comparison/
-│   ├── simulator/
-│   ├── user-workspace/
-│   ├── maintenance/
-│   ├── modification/
-│   ├── learning/
-│   ├── content/
-│   └── administration/
-│
-├── migrations/
-│
-├── seeds/
-│   ├── reference-data/
-│   ├── identity/
-│   ├── development/
-│   └── testing/
-│
-└── tests/
-    ├── schema/
-    ├── constraints/
-    ├── relationships/
-    ├── migrations/
-    └── integrity/
+â”‚
+â”œâ”€â”€ schema/
+â”‚   â”œâ”€â”€ identity/
+â”‚   â”œâ”€â”€ automotive-catalog/
+â”‚   â”œâ”€â”€ vehicle-specifications/
+â”‚   â”œâ”€â”€ provenance/
+â”‚   â”œâ”€â”€ media-assets/
+â”‚   â”œâ”€â”€ global-explorer/
+â”‚   â”œâ”€â”€ ai-intelligence/
+â”‚   â”œâ”€â”€ comparison/
+â”‚   â”œâ”€â”€ simulator/
+â”‚   â”œâ”€â”€ user-workspace/
+â”‚   â”œâ”€â”€ maintenance/
+â”‚   â”œâ”€â”€ modification/
+â”‚   â”œâ”€â”€ learning/
+â”‚   â”œâ”€â”€ content/
+â”‚   â””â”€â”€ administration/
+â”‚
+â”œâ”€â”€ migrations/
+â”‚
+â”œâ”€â”€ seeds/
+â”‚   â”œâ”€â”€ reference-data/
+â”‚   â”œâ”€â”€ identity/
+â”‚   â”œâ”€â”€ development/
+â”‚   â””â”€â”€ testing/
+â”‚
+â””â”€â”€ tests/
+    â”œâ”€â”€ schema/
+    â”œâ”€â”€ constraints/
+    â”œâ”€â”€ relationships/
+    â”œâ”€â”€ migrations/
+    â””â”€â”€ integrity/
 ```
 
 Ini merupakan organization reference untuk repository.
@@ -22666,11 +22668,11 @@ Keputusan yang belum disetujui tidak boleh diam-diam menjadi aturan implementasi
 | `ARCHITECTURE.md` | System and domain boundaries |
 | `TECH_STACK.md` | Approved technology |
 | `DATA_MODEL.md` | Entities, relationships, constraints, dictionary |
-| `API_SPEC.md` | API contracts |
-| `SECURITY.md` | Security and privacy controls |
-| `TESTING.md` | Testing and acceptance |
-| `IMPLEMENTATION_PLAN.md` | Implementation phases |
-| `DEPLOYMENT.md` | Deployment and operations |
+| `API_SPECIFICATION.md` | API contracts |
+| `SECURITY_ARCHITECTURE.md` | Security and privacy controls |
+| `TESTING_STRATEGY.md` | Testing and acceptance |
+| `GitHub Issues/Projects & PRD.md` | Implementation phases |
+| `DEPLOYMENT_OPERATIONS.md` | Deployment and operations |
 | `DATA_SOURCES.md` | Automotive data sources |
 | `ASSET_LICENSES.md` | Media and asset rights |
 

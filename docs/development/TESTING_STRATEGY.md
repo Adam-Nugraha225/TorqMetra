@@ -667,20 +667,31 @@ Urutan ini menjadi prioritas implementasi. Pengujian keamanan dasar dan validasi
 
 ## 18. Constraints & Future Considerations
 
-Beberapa hal yang ditetapkan lebih lanjut ketika implementasi dimulai:
+### 18.1 Validasi Branch & Pull Request (`main`, `frontend`, `backend`)
 
-1. Framework dan library testing yang digunakan pada frontend dan backend.
-2. Tool untuk E2E dan browser automation.
-3. Tool untuk API dan load testing.
-4. Target code coverage.
-5. Batas waktu respons berdasarkan baseline perangkat keras.
-6. Dataset evaluasi AI.
-7. Dataset validasi simulator.
-8. Detail workflow GitHub Actions.
-9. Kebijakan pengujian pada staging dan production.
-10. Format dokumentasi hasil pengujian dan defect tracking.
+- **Branch `frontend`:** Lint, typecheck, unit/component test (`Vitest`), dan UI/E2E (`Playwright`) untuk `apps/web/`.
+- **Branch `backend`:** Lint, typecheck, unit test, API contract test (`NestJS Testing + Supertest`), dan database integration test terhadap PostgreSQL riil untuk `apps/api/`.
+- **Pull Request ke `main` & Pasca-Merge:** Wajib lulus validasi branch terkait, pemeriksaan kontrak `API_SPECIFICATION.md`, *security checks* sesuai `AGENTS.md` Section 8.1, serta *regression & integration test* menyeluruh setelah sinkronisasi antar-branch.
 
-Tool testing tidak ditambahkan ke `TECH_STACK.md` sebelum dipilih dan disetujui.
+Berdasarkan `TECH_STACK.md` (Section 11), tool pengujian yang telah dipilih meliputi:
+
+- **Unit & Integration (Frontend/Shared):** Vitest.
+- **Backend & API Testing:** NestJS Testing + Supertest.
+- **E2E & Browser Automation:** Playwright.
+- **API Inspection & Manual Testing:** Bruno.
+
+Beberapa hal yang masih ditetapkan lebih lanjut ketika implementasi dimulai:
+
+1. Tool untuk load testing dan performance benchmarking.
+2. Target code coverage.
+3. Batas waktu respons berdasarkan baseline perangkat keras.
+4. Dataset evaluasi AI.
+5. Dataset validasi simulator.
+6. Detail workflow GitHub Actions.
+7. Kebijakan pengujian pada staging dan production.
+8. Format dokumentasi hasil pengujian dan defect tracking.
+
+Penambahan tool testing baru di luar yang telah disetujui pada `TECH_STACK.md` memerlukan evaluasi dan persetujuan terlebih dahulu.
 
 Pengujian harus tetap mengikuti arsitektur dan teknologi yang telah ditetapkan dalam dokumen TORQMETRA lainnya.
 

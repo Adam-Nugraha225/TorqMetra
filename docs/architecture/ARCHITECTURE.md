@@ -13,7 +13,7 @@
 
 Dokumen ini menjelaskan rancangan arsitektur teknis TORQMETRA: bagaimana aplikasi web, backend, database, API, layanan AI, calculation engine, aset 3D, proses asynchronous, keamanan, dan infrastruktur saling terhubung.
 
-ARCHITECTURE.md menerjemahkan kebutuhan pada `PRD.md` dan arah pengalaman pada `DESIGN.md` menjadi rancangan teknis tingkat sistem. Dokumen ini menjadi acuan untuk menyusun `DATA_MODEL.md`, `API_SPEC.md`, `SECURITY.md`, `TESTING.md`, serta `IMPLEMENTATION_PLAN.md`.
+ARCHITECTURE.md menerjemahkan kebutuhan pada `PRD.md` dan arah pengalaman pada `DESIGN.md` menjadi rancangan teknis tingkat sistem. Dokumen ini menjadi acuan untuk menyusun `DATA_MODEL.md`, `API_SPECIFICATION.md`, `SECURITY_ARCHITECTURE.md`, `TESTING_STRATEGY.md`, serta `DEPLOYMENT_OPERATIONS.md`.
 
 Dokumen ini belum menetapkan seluruh framework, layanan cloud, provider AI, atau teknologi final. Pilihan teknologi harus dievaluasi berdasarkan kebutuhan produk, kemampuan tim, biaya, performa, keamanan, dan kemudahan pemeliharaan. Usulan yang belum diputuskan ditandai sebagai **Proposed** atau **Open Decision**.
 
@@ -89,7 +89,7 @@ Data personal, hasil analisis, hasil simulasi, dan konfigurasi modifikasi disimp
 
 ## 2.3 API-First Contracts
 
-Komunikasi antara frontend dan backend, serta integrasi eksternal, harus memiliki kontrak yang eksplisit. Bentuk request, response, error, authentication, pagination, dan versioning harus terdokumentasi di `API_SPEC.md`.
+Komunikasi antara frontend dan backend, serta integrasi eksternal, harus memiliki kontrak yang eksplisit. Bentuk request, response, error, authentication, pagination, dan versioning harus terdokumentasi di `API_SPECIFICATION.md`.
 
 ## 2.4 Separation of Concerns
 
@@ -143,7 +143,7 @@ flowchart TB
         Jobs[Background Jobs & Workers]
     end
 
-    AI[External AI Provider]
+    AI[Ollama Local AI Runtime]
     Email[Email / OTP Provider]
     OAuth[OAuth Identity Provider]
     Sources[External Automotive Data Sources]
@@ -522,7 +522,7 @@ Perubahan pada spesifikasi kendaraan kanonis tidak boleh secara diam-diam mengub
 
 ## 9.1 API Style
 
-**Proposed baseline:** HTTP API dengan JSON dan kontrak terdokumentasi. REST-style endpoints merupakan kandidat awal yang sederhana untuk web client dan integrasi modul. Pilihan final akan dibahas di `API_SPEC.md`.
+**Approved baseline:** RESTful HTTP API dengan JSON dan kontrak OpenAPI (`/api/v1`). Detail kontrak didefinisikan di `API_SPECIFICATION.md`.
 
 GraphQL, RPC, atau protokol khusus hanya dipertimbangkan bila terdapat kebutuhan yang jelas dan manfaatnya melebihi kompleksitas tambahan.
 
@@ -549,7 +549,7 @@ Response harus memiliki format konsisten dan tidak mengungkap data internal. Sec
 - Metadata pagination atau job status apabila relevan.
 - Request/correlation ID untuk troubleshooting.
 
-Struktur final akan ditetapkan dalam `API_SPEC.md`.
+Struktur final ditetapkan dalam `API_SPECIFICATION.md`.
 
 ## 9.4 External Integration Adapter
 
@@ -743,7 +743,7 @@ Role, permission, dan subscription/entitlement merupakan konsep berbeda. Premium
 
 Kebutuhan produk mencakup email/password, integrasi Google, pemulihan akun, dan OTP via email sesuai desain produk. Provider OAuth dan layanan email final belum ditetapkan.
 
-Credential, token, OTP, dan session secret harus dikelola melalui mekanisme aman yang dijelaskan lebih rinci di `SECURITY.md`.
+Credential, token, OTP, dan session secret harus dikelola melalui mekanisme aman yang dijelaskan lebih rinci di `SECURITY_ARCHITECTURE.md`.
 
 ---
 
@@ -773,7 +773,7 @@ Peristiwa domain seperti maintenance reminder due, feedback replied, atau simula
 
 # 16. Security & Privacy Architecture
 
-Security detail berada pada `SECURITY.md`, tetapi prinsip arsitektur minimum meliputi:
+Security detail berada pada `SECURITY_ARCHITECTURE.md`, tetapi prinsip arsitektur minimum meliputi:
 
 - HTTPS/TLS untuk komunikasi eksternal.
 - Secure password hashing jika password dikelola secara internal.
@@ -911,24 +911,26 @@ Target awal NFR pada PRD—termasuk API p95, Core Web Vitals, availability, dan 
 
 Arsitektur menetapkan tanggung jawab, batas komponen, alur data, dan aturan integrasi. Pemilihan framework/library/provider adalah keputusan teknologi yang harus dievaluasi secara terpisah.
 
-## 20.2 Candidate Stack for Evaluation
+## 20.2 Approved Technology Baseline (`TECH_STACK.md`)
 
-Daftar berikut merupakan kandidat untuk dievaluasi, bukan keputusan final:
+> **Monorepo & Ownership:** Frontend (`apps/web/`) dan backend (`apps/api/`) dipisahkan sebagai dua aplikasi dalam satu **Monorepo (`pnpm` workspace)**, bukan microservices. Frontend berkomunikasi dengan backend hanya melalui REST API (`/api/v1`) dan tidak pernah mengakses PostgreSQL secara langsung. Backend (`apps/api/`) memiliki tanggung jawab penuh atas akses database, skema Drizzle ORM, dan migrasi. **Supabase tidak digunakan.**
 
-| Area | Candidate / Direction | Evaluation Notes |
+Ringkasan teknologi yang telah disetujui pada `TECH_STACK.md` dan `SYSTEM_ARCHITECTURE.md`:
+
+| Area | Approved Baseline | Notes |
 |---|---|---|
-| Frontend | React / Next.js | Cocok dievaluasi untuk public pages, application workspace, dan routing/rendering |
-| Backend | Node.js + TypeScript | Kandidat untuk modular backend dan shared typing; framework final TBD |
-| Relational database | PostgreSQL | Kandidat utama untuk relasi kendaraan, user data, dan transaksi |
-| ORM / query layer | TBD | Pilih berdasarkan migration, relation modeling, type safety, dan query control |
-| Cache / queue | TBD (mis. Redis-based option) | Hanya digunakan bila diperlukan; evaluasi operational complexity |
-| Object storage | S3-compatible storage atau provider setara | Untuk media dan aset 3D; provider TBD |
-| Search | Database full-text awal; dedicated search later if needed | Ditentukan berdasarkan kualitas dan skala pencarian |
-| 3D rendering | WebGL-based library/engine | Evaluasi performa, asset pipeline, dan kontrol kamera |
+| Frontend | Next.js 16.x + React 19.x + TypeScript + Tailwind CSS 4.x | Public pages, workspace, routing, Server Components default |
+| Backend | Node.js 26.x LTS + NestJS 12.x + TypeScript | Modular Monolith dengan pemisahan domain |
+| Relational database | PostgreSQL 18.x | Relasi kendaraan, user data, provenance, transaksi |
+| ORM / query layer | Drizzle ORM 0.45.x (`node-postgres`) | Type-safe schema, migration, query control |
+| Cache / queue | PostgreSQL job records (tanpa Redis di baseline) | Redis/queue eksternal ditunda kecuali terbukti dibutuhkan |
+| Object storage | SeaweedFS | Penyimpanan biner media dan aset 3D (GLB/glTF) |
+| Search | PostgreSQL full-text & structured filtering awal | Dedicated search engine ditunda kecuali dibutuhkan |
+| 3D rendering | Three.js + React Three Fiber + WebGL | Asset pipeline GLB/glTF, kontrol kamera & hotspots |
 | Globe / map | Web-based geospatial visualization | Evaluasi lisensi data, map tiles, dan performa |
-| AI | External provider/model TBD | Harus melalui adapter dan quality/safety evaluation |
+| AI | Ollama (local-first AI runtime) | Melalui backend `AI Intelligence` module; tanpa AI API berbayar |
 | Email / OTP | Provider TBD | Perlu delivery monitoring dan abuse control |
-| Hosting / cloud | TBD | Evaluasi biaya, region, deployment, backup, observability |
+| Hosting / container | Ubuntu Server 26.04 LTS + Docker Compose + Caddy | Self-managed, free-first infrastructure |
 
 Pemilihan final harus mempertimbangkan skill tim, kemampuan maintenance, biaya, dokumentasi, komunitas, keamanan, dan integrasi. Hindari memilih teknologi hanya karena sedang populer.
 
@@ -979,7 +981,7 @@ Arsitektur harus divalidasi melalui implementasi dan pengujian, bukan hanya mela
 | Simulation integrity | Deterministic/reproducibility tests, model validation, input boundary tests |
 | 3D usability/performance | Device/browser testing, asset loading measurements, fallback tests |
 
-Detail strategi pengujian dan acceptance test akan ditulis dalam `TESTING.md`.
+Detail strategi pengujian dan acceptance test akan ditulis dalam `TESTING_STRATEGY.md`.
 
 ---
 
@@ -1014,11 +1016,10 @@ Keputusan tersebut tidak harus diselesaikan sekaligus. Putuskan sesuai prioritas
 | PRD.md | Menentukan apa yang harus disediakan produk; ARCHITECTURE menjelaskan rancangan teknisnya |
 | DESIGN.md | Menentukan pengalaman dan tampilan; frontend architecture mengimplementasikan pola tersebut |
 | DATA_MODEL.md | Merinci entitas, atribut, keys, dan relasi data yang digunakan arsitektur |
-| API_SPEC.md | Merinci kontrak komunikasi API yang diimplementasikan backend |
-| SECURITY.md | Merinci kontrol keamanan dan privasi yang diwajibkan arsitektur |
-| TESTING.md | Memvalidasi fungsi, kualitas, dan batas arsitektur melalui pengujian |
-| IMPLEMENTATION_PLAN.md | Mengubah rancangan arsitektur menjadi tahapan implementasi |
-| DEPLOYMENT.md | Menjelaskan prosedur deployment dan operasional secara rinci |
+| API_SPECIFICATION.md | Merinci kontrak komunikasi API yang diimplementasikan backend |
+| SECURITY_ARCHITECTURE.md | Merinci kontrol keamanan dan privasi yang diwajibkan arsitektur |
+| TESTING_STRATEGY.md | Memvalidasi fungsi, kualitas, dan batas arsitektur melalui pengujian |
+| DEPLOYMENT_OPERATIONS.md | Menjelaskan prosedur deployment dan operasional secara rinci |
 | DATA_SOURCES.md | Mencatat sumber data otomotif, provenance, dan ketentuan penggunaannya |
 | ASSET_LICENSES.md | Mencatat lisensi media, model 3D, font, dan aset lainnya |
 

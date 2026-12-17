@@ -162,6 +162,8 @@ Kebutuhan hardware, listrik, koneksi internet, atau domain tetap dapat menimbulk
 
 ## 3.1 System Context
 
+> **Monorepo & Service Isolation:** Aplikasi berjalan dalam satu Monorepo (`apps/web/` untuk Next.js frontend dan `apps/api/` untuk NestJS Modular Monolith backend). Pada pengembangan lokal Windows, Docker Desktop + Docker Compose menjalankan PostgreSQL sebagai service khusus (terikat ke jaringan internal Compose atau `localhost` bila diperlukan untuk tooling lokal—bukan jaringan publik), bersama SeaweedFS dan Ollama. **Supabase tidak digunakan.** Pada production (Ubuntu Server 26.04 LTS), Caddy menjadi satu-satunya pintu masuk publik.
+
 Diagram berikut menunjukkan hubungan TORQMETRA dengan pengguna dan komponen eksternal atau infrastruktur yang digunakan.
 
 ```mermaid

@@ -381,28 +381,42 @@ Detail strategi pengujian mengikuti `TESTING_STRATEGY.md`.
 
 Git digunakan untuk mengelola perubahan kode dan menjaga riwayat pengembangan.
 
-### 11.1 Branching Strategy
+### 11.1 Branching Strategy & Monorepo Workstreams
 
-Gunakan pemisahan branch secara teratur.
+TORQMETRA menggunakan **Monorepo (`pnpm` workspace)** dengan target struktur aplikasi `apps/web/` (frontend), `apps/api/` (backend & Drizzle ORM/migrasi), `packages/` (shared bila dibutuhkan), `infra/docker/` (Compose), dan `docs/`.
 
-| Branch | Tujuan |
+**Branch resmi pada GitHub (tanpa branch `develop` permanen):**
+
+| Branch | Kepemilikan & Tujuan |
 |---|---|
-| `main` | Kode yang stabil dan siap dirilis |
-| `develop` | Integrasi pengembangan apabila workflow ini digunakan |
-| `feature/*` | Pengembangan fitur |
-| `fix/*` | Perbaikan bug |
-| `hotfix/*` | Perbaikan mendesak pada versi production |
+| `main` | Branch integrasi stabil; menerima perubahan melalui Pull Request (PR) yang lulus quality & security checks; tidak ada commit pengembangan rutin langsung. |
+| `frontend` | Workstream jangka panjang untuk `apps/web/`. Perubahan diajukan via PR langsung ke `main`. |
+| `backend` | Workstream jangka panjang untuk `apps/api/`, skema Drizzle, migrasi database, dan infrastruktur backend. Perubahan diajukan via PR langsung ke `main`. |
 
-Nama branch harus menjelaskan pekerjaan yang dilakukan.
+> **Catatan Solo Developer:** Saat ini satu Project Owner menyimulasikan dua workstream (`frontend` dan `backend`) untuk melatih isolasi branch, PR, sinkronisasi, dan resolusi konflik. Karena belum ada reviewer terpisah, lakukan *self-review* menyeluruh terhadap diff, kontrak API, dan *security checklist* sebelum merge ke `main`.
 
-Contoh:
+#### Alur Pull Request & Sinkronisasi (Merge-Based)
+1. Kerjakan perubahan di `frontend` atau `backend` menggunakan *Conventional Commits*.
+2. Push ke branch terkait, lalu buka **Pull Request langsung ke `main`**.
+3. Pastikan seluruh validasi (lint, typecheck, test, security check) lulus sebelum merge.
+4. Setelah merge ke `main`, sinkronkan branch lain dengan `main` terbaru menggunakan `git merge main` (hindari `git push --force` atau mengubah riwayat branch bersama):
+   ```powershell
+   git checkout frontend
+   git pull origin main
+   ```
+5. Selesaikan konflik di branch kerja, jalankan ulang *integration/regression tests*, lalu lanjutkan pekerjaan berikutnya.
+6. **Bedakan dua jenis konflik:** *Git merge conflict* (bentrok baris kode di file yang sama) vs *API integration conflict* (perbedaan ekspektasi request/response antara `apps/web` dan `apps/api` meskipun Git merge bersih).
 
-    feature/vehicle-catalog
-    feature/ai-assistant
-    fix/auth-session
-    hotfix/security-patch
+#### Git Worktree (Opsional)
+- **Git repository:** Proyek ber-versi bersama; **Git branch:** jalur pengembangan independen; **Git worktree:** direktori kerja terpisah yang terhubung ke branch berbeda pada satu repository yang sama (kedua branch tetap memiliki struktur folder monorepo yang utuh).
+- Worktree bersifat **opsional** untuk mengerjakan `frontend` dan `backend` secara bersamaan di satu mesin. Jangan menjalankan dua instance PostgreSQL/Docker Compose pada port host yang sama secara tidak sengaja.
 
-Struktur branch dapat disederhanakan sesuai kebutuhan jumlah developer, tetapi perubahan penting tetap harus melalui riwayat yang dapat ditelusuri.
+#### Koordinasi File Bersama (*Shared Files*)
+Perubahan pada `package.json` root, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `packages/`, `API_SPECIFICATION.md`, konfigurasi Docker Compose, atau CI harus disepakati sebelum implementasi, ditentukan pemiliknya, dan disinkronkan ke kedua branch setelah merge ke `main`. Frontend tidak boleh mengubah internal database backend secara langsung.
+
+#### Perintah Aman & Tindakan Dilarang
+- **Aman:** `git status`, `git diff`, `git pull`, `git merge main`, `git switch` / `git checkout`.
+- **Dilarang tanpa persetujuan:** `git push --force`, `git reset --hard` pada pekerjaan bersama, atau menghapus branch/riwayat Git.
 
 ### 11.2 Commit Convention
 

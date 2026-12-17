@@ -38,22 +38,22 @@ Seluruh pekerjaan harus mengacu pada dokumentasi resmi TORQMETRA.
 
 Sebelum mengerjakan suatu tugas, AI agent wajib membaca dokumen yang relevan.
 
-| Document | Authority |
-|---|---|
-| `README.md` | Gambaran umum dan identitas proyek |
-| `PRD.md` | Kebutuhan produk, fitur, dan requirement |
-| `DESIGN.md` | Identitas visual, UI, UX, dan pedoman antarmuka |
-| `TECH_STACK.md` | Teknologi dan dependency yang disetujui |
-| `ARCHITECTURE.md` | Keputusan dan rancangan arsitektur aplikasi |
-| `DATA_MODEL.md` | Struktur data, entitas, relasi, dan aturan database |
-| `SYSTEM_ARCHITECTURE.md` | Struktur sistem, modul, integrasi, dan infrastruktur |
-| `API_SPECIFICATION.md` | Standar komunikasi dan kontrak API |
-| `AI_SYSTEM_DESIGN.md` | Rancangan AI dan integrasi model lokal |
-| `SECURITY_ARCHITECTURE.md` | Persyaratan dan aturan keamanan |
-| `TESTING_STRATEGY.md` | Strategi dan standar pengujian |
-| `DEVELOPMENT_GUIDELINES.md` | Standar coding dan workflow pengembangan |
-| `DEPLOYMENT_OPERATIONS.md` | Deployment, infrastruktur, dan operasional |
-| `AGENTS.md` | Instruksi operasional, batas kerja, tahapan implementasi, dan standar komunikasi AI coding assistant |
+| Document | Location | Authority |
+|---|---|---|
+| `README.md` | `README.md` | Gambaran umum dan identitas proyek |
+| `PRD.md` | `docs/product/PRD.md` | Kebutuhan produk, fitur, dan requirement |
+| `DESIGN.md` | `docs/design/DESIGN.md` | Identitas visual, UI, UX, dan pedoman antarmuka |
+| `TECH_STACK.md` | `docs/architecture/TECH_STACK.md` | Teknologi dan dependency yang disetujui |
+| `ARCHITECTURE.md` | `docs/architecture/ARCHITECTURE.md` | Keputusan dan rancangan arsitektur aplikasi |
+| `DATA_MODEL.md` | `docs/architecture/DATA_MODEL.md` | Struktur data, entitas, relasi, dan aturan database |
+| `SYSTEM_ARCHITECTURE.md` | `docs/architecture/SYSTEM_ARCHITECTURE.md` | Struktur sistem, modul, integrasi, dan infrastruktur |
+| `API_SPECIFICATION.md` | `docs/architecture/API_SPECIFICATION.md` | Standar komunikasi dan kontrak API |
+| `AI_SYSTEM_DESIGN.md` | `docs/architecture/AI_SYSTEM_DESIGN.md` | Rancangan AI dan integrasi model lokal |
+| `SECURITY_ARCHITECTURE.md` | `docs/architecture/SECURITY_ARCHITECTURE.md` | Persyaratan dan aturan keamanan |
+| `TESTING_STRATEGY.md` | `docs/development/TESTING_STRATEGY.md` | Strategi dan standar pengujian |
+| `DEVELOPMENT_GUIDELINES.md` | `docs/development/DEVELOPMENT_GUIDELINES.md` | Standar coding dan workflow pengembangan |
+| `DEPLOYMENT_OPERATIONS.md` | `docs/operations/DEPLOYMENT_OPERATIONS.md` | Deployment, infrastruktur, dan operasional |
+| `AGENTS.md` | `AGENTS.md` | Instruksi operasional, batas kerja, tahapan implementasi, dan standar komunikasi AI coding assistant |
 
 `AGENTS.md` mengatur cara AI coding assistant bekerja. Dokumen ini tidak menggantikan requirement produk atau keputusan teknis. Jika instruksi kerja di sini tampak bertentangan dengan spesifikasi yang telah disetujui, identifikasi konflik dan minta penyelesaian; jangan mengubah keputusan produk atau teknis secara sepihak.
 
@@ -541,6 +541,41 @@ AI agent dilarang:
 
 Setiap fitur harus mengikuti `SECURITY_ARCHITECTURE.md`.
 
+### 8.1 Mandatory Security Review Per Task
+
+Keamanan aplikasi, perlindungan data, dan *secure coding* wajib diterapkan pada **setiap** tahap pengembangan task, bukan hanya pada fitur keamanan:
+
+**A. Before Implementation**
+- Lakukan *security & privacy impact assessment* sesuai cakupan task.
+- Identifikasi data sensitif, *trust boundaries*, autentikasi, otorisasi, *ownership*, dan risiko paparan (*exposure*).
+- Identifikasi ancaman (*threats*) dan *abuse cases* yang relevan.
+- Tentukan validasi serta *security tests* yang diperlukan.
+- Minta persetujuan sebelum mengubah arsitektur keamanan atau melonggarkan kontrol keamanan.
+
+**B. During Implementation**
+- Terapkan *least privilege*.
+- Validasi seluruh input tidak tepercaya (*untrusted input*) di backend.
+- Tegakkan pemeriksaan autentikasi, otorisasi, permission, dan *ownership* di backend.
+- Lindungi kredensial dan secret; jangan mengekspos layanan internal atau informasi sensitif.
+- Tangani file unggahan secara aman, perlakukan output AI dan konten eksternal sebagai tidak tepercaya, serta cegah akses data lintas pengguna.
+- Ikuti `SECURITY_ARCHITECTURE.md`.
+
+**C. After Implementation**
+- Jalankan pemeriksaan keamanan yang relevan: uji otorisasi & *ownership*, uji validasi input, uji autentikasi & sesi, pemeriksaan paparan data sensitif, tinjauan keamanan dependency (bila dependency berubah), validasi upload file, tinjauan log & error response, serta *regression testing* kontrol keamanan.
+- Jika suatu pemeriksaan tidak relevan (*not applicable*), jelaskan alasannya.
+- Jika ditemukan isu keamanan *Critical* atau *High*, hentikan bagian pekerjaan yang terdampak dan laporkan; jangan menyembunyikan, menekan, atau menurunkan tingkat keparahannya secara diam-diam.
+
+**D. Security Reporting**
+Setiap laporan implementasi wajib menyertakan bagian **Security & Privacy Review** yang memuat:
+- Dampak keamanan dari task.
+- Data sensitif dan *trust boundaries* yang terlibat.
+- Kontrol keamanan yang diterapkan.
+- Pemeriksaan keamanan yang dijalankan beserta hasil aktualnya.
+- Kerentanan atau risiko yang masih tersisa.
+- Pemeriksaan yang tidak relevan (*N/A*) beserta alasannya.
+
+Jangan mengklaim seluruh sistem aman hanya karena sebagian pemeriksaan terbatas telah lulus.
+
 ## 9. AI & Data Integrity Rules
 
 AI agent harus memahami bahwa data katalog otomotif merupakan sumber data utama TORQMETRA.
@@ -633,6 +668,18 @@ Ketentuan:
 - Pastikan perubahan tidak mencakup file yang tidak berkaitan.
 
 AI agent boleh membantu menyusun commit message atau Pull Request, tetapi tindakan commit, push, dan merge mengikuti instruksi pemilik proyek.
+
+### 12.1 Monorepo, Docker Compose & Branch Strategy
+
+- **Monorepo (`pnpm` workspace):** Frontend (`apps/web/`) dan backend (`apps/api/`) berada dalam satu Git repository bersama `packages/` (hanya bila benar-benar dibutuhkan), `infra/` (konfigurasi Docker/infrastruktur), dan `docs/`. Jangan membuat repository Git terpisah atau menaruh source code aplikasi di dalam `docs/`.
+- **Ownership:** `apps/web/` dimiliki oleh workstream `frontend`; `apps/api/`, skema Drizzle ORM, migrasi database, dan infrastruktur backend dimiliki oleh workstream `backend`.
+- **Database & Docker Compose (No Supabase):** PostgreSQL dijalankan sebagai service khusus melalui Docker Compose dengan persistent volume. **Supabase (DB, Auth, Storage, Realtime, Edge Functions, SDK) BUKAN bagian dari arsitektur TORQMETRA dan dilarang diperkenalkan.**
+- **Branch Strategy (`main`, `frontend`, `backend`):**
+  - `main`: branch integrasi stabil; menerima perubahan melalui Pull Request (PR) yang lulus quality & security checks; tidak ada commit pengembangan rutin langsung ke `main`.
+  - `frontend` & `backend`: dua workstream jangka panjang yang menyimulasikan kolaborasi dua tim oleh satu project owner (bukan dua kontributor manusia terpisah). Perubahan diajukan via PR langsung ke `main`.
+  - **Tidak ada branch `develop` permanen.**
+  - **Git Worktree:** Opsional sebagai teknik untuk mengerjakan `frontend` dan `backend` secara paralel di direktori terpisah pada satu mesin; pastikan tidak menyalakan dua instance PostgreSQL/Docker Compose secara tidak sengaja pada port yang sama.
+- **Shared Files & Sinkronisasi:** Perubahan pada file bersama (`package.json` root, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `packages/`, kontrak `API_SPECIFICATION.md`, konfigurasi Docker Compose/CI) harus disepakati sebelum implementasi. Setelah PR di-merge ke `main`, sinkronkan branch lain dengan `main`, selesaikan konflik di branch kerja, dan jalankan validasi ulang.
 
 ## 13. Handling Unknowns & Unapproved Decisions
 

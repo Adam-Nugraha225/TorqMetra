@@ -106,7 +106,13 @@ TORQMETRA menggunakan pemisahan environment untuk menghindari tercampurnya data 
 
 ### 4.1 Development
 
-Lingkungan development dijalankan pada Windows 11 dengan WSL2 dan Docker sesuai konfigurasi proyek.
+Lingkungan development dijalankan pada Windows menggunakan **Docker Desktop** (Docker Engine + Docker Compose) dengan konfigurasi target di `infra/docker/` (bukan konfigurasi production).
+
+Ketentuan lokal:
+- **PostgreSQL Dedicated Service:** PostgreSQL dijalankan sebagai service container tersendiri melalui Docker Compose dengan *named persistent volume* (bukan Supabase; Supabase tidak digunakan).
+- **Keamanan Jaringan Lokal:** Service internal tetap berada di jaringan Compose; bila akses host lokal dibutuhkan untuk tooling, ikat port ke `127.0.0.1` (`localhost`), bukan `0.0.0.0`.
+- **Environment Variables:** Gunakan `.env.example` sebagai template yang ter-track; simpan `.env` / `.env.*` lokal di luar Git (ter-ignore oleh `.gitignore`) dan pisahkan dari kredensial production.
+- **Worktree & Compose Project Name:** Branch Git tidak otomatis mengisolasi container Docker. Gunakan satu nama project Compose yang konsisten untuk pengembangan solo normal agar tidak menyalakan dua container PostgreSQL pada port yang sama; gunakan nama project, port, dan volume terpisah hanya jika sengaja menguji paralel. Jangan menjalankan perintah destruktif pada volume (`docker volume rm` / `down -v`) tanpa persetujuan.
 
 Digunakan untuk:
 - Mengembangkan frontend dan backend.

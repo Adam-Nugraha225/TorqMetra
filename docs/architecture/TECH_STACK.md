@@ -2,10 +2,10 @@
 
 ## 01. Technology Selection Overview
 
-**Project:** TORQMETRA  
-**Document:** TECH_STACK.md  
-**Section:** 01 — Technology Selection Overview  
-**Status:** Draft for Review  
+**Project:** TORQMETRA
+**Document:** TECH_STACK.md
+**Section:** 01 — Technology Selection Overview
+**Status:** Draft for Review
 **Purpose:** Technology Evaluation & Selection Guidelines
 
 ### 1.1 Overview
@@ -189,11 +189,11 @@ TECH_STACK.md memiliki hubungan dengan dokumentasi utama TORQMETRA:
 | DESIGN.md | Menyediakan kebutuhan UI, UX, rendering, dan motion |
 | ARCHITECTURE.md | Menjelaskan bagaimana teknologi terpilih digunakan dalam arsitektur |
 | DATA_MODEL.md | Menjelaskan implementasi struktur dan relasi data |
-| API_SPEC.md | Menjelaskan kontrak komunikasi dan integrasi |
-| SECURITY.md | Menjelaskan implementasi keamanan pada technology stack |
-| TESTING.md | Menentukan tools dan strategi pengujian |
-| DEPLOYMENT.md | Menjelaskan penerapan teknologi pada lingkungan deployment |
-| IMPLEMENTATION_PLAN.md | Mengatur implementasi berdasarkan stack yang telah dipilih |
+| API_SPECIFICATION.md | Menjelaskan kontrak komunikasi dan integrasi |
+| SECURITY_ARCHITECTURE.md | Menjelaskan implementasi keamanan pada technology stack |
+| TESTING_STRATEGY.md | Menentukan tools dan strategi pengujian |
+| DEPLOYMENT_OPERATIONS.md | Menjelaskan penerapan teknologi pada lingkungan deployment |
+| GitHub Issues/Projects & PRD.md | Mengatur implementasi berdasarkan stack yang telah dipilih |
 | AGENTS.md | Menginstruksikan AI agar mengikuti seluruh keputusan teknologi dan aturan repository |
 
 ### 1.9 Final Technology Stack Governance
@@ -230,10 +230,10 @@ Dengan adanya Technology Selection Overview, TORQMETRA diharapkan memiliki:
 
 ## 02. Programming Languages
 
-**Project:** TORQMETRA  
-**Document:** TECH_STACK.md  
-**Section:** 02 — Programming Languages  
-**Status:** Draft for Review  
+**Project:** TORQMETRA
+**Document:** TECH_STACK.md
+**Section:** 02 — Programming Languages
+**Status:** Draft for Review
 **Evaluation Date:** 15 December 2026
 
 ### 2.1 Overview
@@ -248,7 +248,7 @@ Tujuannya adalah menjaga konsistensi pengembangan, mengurangi kompleksitas, memp
 
 ### 2.2 Primary Programming Language — TypeScript
 
-**Recommended Language:** TypeScript  
+**Recommended Language:** TypeScript
 **Role:** Primary Programming Language
 
 TypeScript merupakan bahasa pemrograman berbasis JavaScript yang menambahkan static type system untuk membantu mendeteksi kesalahan, meningkatkan kualitas kode, serta mempermudah pengembangan aplikasi berskala besar.
@@ -300,7 +300,7 @@ TypeScript 7.x menjadi arah upgrade yang dipertimbangkan setelah versi stabil da
 
 ### 2.3 Supporting Programming Language — Python
 
-**Recommended Language:** Python  
+**Recommended Language:** Python
 **Role:** Supporting Language for AI, Data Processing & Scientific Computing
 
 Python merupakan bahasa pemrograman tingkat tinggi yang memiliki ekosistem luas untuk artificial intelligence, machine learning, scientific computing, data engineering, dan image processing.
@@ -364,7 +364,7 @@ Target versi yang dievaluasi adalah Python 3.15.x. Python 3.14.x dapat digunakan
 
 ### 2.4 JavaScript — Runtime & Ecosystem Language
 
-**Language:** JavaScript  
+**Language:** JavaScript
 **Role:** Runtime Language and Web Ecosystem Foundation
 
 JavaScript merupakan bahasa yang menjadi dasar eksekusi aplikasi web pada browser dan ekosistem Node.js.
@@ -387,7 +387,7 @@ TypeScript dibangun di atas JavaScript dengan tambahan sistem tipe, sehingga Jav
 
 ### 2.5 Alternative Language — Go
 
-**Language:** Go (Golang)  
+**Language:** Go (Golang)
 **Role:** Potential Specialized Backend & Infrastructure Services
 
 Go merupakan bahasa pemrograman compiled yang memiliki pendekatan sederhana, concurrency support, serta performa yang baik untuk layanan backend dan infrastruktur.
@@ -420,7 +420,7 @@ Go 1.27 merupakan versi stabil yang telah dirilis pada Agustus 2026. Versi aktua
 
 ### 2.6 Alternative Language — Rust
 
-**Language:** Rust  
+**Language:** Rust
 **Role:** Potential High-Performance Computing & Native Integration
 
 Rust merupakan bahasa compiled yang mengutamakan memory safety, performance, dan kontrol terhadap sumber daya sistem.
@@ -577,10 +577,10 @@ Dengan adanya Programming Languages Specification, TORQMETRA diharapkan memiliki
 
 ## 03. Frontend Technology
 
-**Project:** TORQMETRA  
-**Document:** TECH_STACK.md  
-**Section:** 03 — Frontend Technology  
-**Status:** Draft for Review  
+**Project:** TORQMETRA
+**Document:** TECH_STACK.md
+**Section:** 03 — Frontend Technology
+**Status:** Draft for Review
 **Evaluation Date:** 15 December 2026
 
 ### 3.1 Overview
@@ -600,9 +600,9 @@ Pengembangan frontend wajib mengikuti DESIGN.md, termasuk visual identity, layou
 
 ### 3.2 Frontend Framework — Next.js
 
-**Selected Technology:** Next.js  
-**Role:** Primary Frontend Framework  
-**Recommended Architecture:** App Router  
+**Selected Technology:** Next.js
+**Role:** Primary Frontend Framework
+**Recommended Architecture:** App Router
 **Recommended Version Line:** Next.js 16.x stable
 
 Next.js merupakan framework berbasis React yang menyediakan berbagai kemampuan untuk membangun aplikasi web modern.
@@ -650,8 +650,8 @@ Next.js tidak menggantikan backend utama TORQMETRA. Business logic utama, databa
 
 ### 3.3 Core UI Library — React
 
-**Selected Technology:** React  
-**Role:** Core UI Library  
+**Selected Technology:** React
+**Role:** Core UI Library
 **Recommended Version Line:** React 19.3.x stable
 
 React merupakan library untuk membangun antarmuka berbasis komponen.
@@ -691,7 +691,7 @@ React merupakan bagian dari Next.js dan tidak diperlakukan sebagai framework fro
 
 ### 3.4 Frontend Build & Development Tooling — Next.js Built-in Tooling
 
-**Selected Approach:** Next.js Integrated Tooling  
+**Selected Approach:** Next.js Integrated Tooling
 **Role:** Development Server, Build System, and Production Bundling
 
 Next.js menyediakan tooling yang terintegrasi untuk menjalankan development server, melakukan build, dan mengoptimalkan aplikasi.
@@ -713,8 +713,8 @@ Vite dapat digunakan untuk proyek frontend terpisah, prototyping, atau kebutuhan
 
 ### 3.5 Styling & Design System — Tailwind CSS
 
-**Selected Technology:** Tailwind CSS  
-**Role:** Primary CSS Framework  
+**Selected Technology:** Tailwind CSS
+**Role:** Primary CSS Framework
 **Recommended Version Line:** Tailwind CSS 4.x stable
 
 Tailwind CSS merupakan utility-first CSS framework yang digunakan untuk membangun layout, styling, responsive interface, dan design system.
@@ -750,7 +750,7 @@ Tailwind CSS tetap menjadi metode styling utama.
 
 ### 3.6 UI Component Foundation — Radix UI Primitives
 
-**Selected Technology:** Radix UI Primitives  
+**Selected Technology:** Radix UI Primitives
 **Role:** Accessible Component Behavior Foundation
 
 Radix UI Primitives merupakan kumpulan komponen React yang menyediakan perilaku interaktif dengan dukungan accessibility dan customization.
@@ -796,7 +796,7 @@ Komponen seperti button, navigation, vehicle card, information card, data panel,
 
 ### 3.7 Client State Management — Zustand
 
-**Selected Technology:** Zustand  
+**Selected Technology:** Zustand
 **Role:** Global Client-Side State Management
 
 Zustand merupakan state management library untuk React yang digunakan untuk mengelola state bersama antar-komponen.
@@ -827,8 +827,8 @@ Zustand merupakan state management library untuk React yang digunakan untuk meng
 
 ### 3.8 Server State & Data Fetching — TanStack Query
 
-**Selected Technology:** TanStack Query  
-**Role:** Client-Side Asynchronous Server State Management  
+**Selected Technology:** TanStack Query
+**Role:** Client-Side Asynchronous Server State Management
 **Recommended Version Line:** TanStack Query v5 stable
 
 TanStack Query digunakan untuk mengelola data asynchronous yang berasal dari server dan dibutuhkan oleh Client Components.
@@ -898,7 +898,7 @@ Zod:
 - Schema harus disusun secara konsisten.
 - Frontend validation tidak menggantikan backend validation.
 - Input yang dikirim ke backend harus tetap diverifikasi.
-- File upload harus mengikuti aturan keamanan pada SECURITY.md.
+- File upload harus mengikuti aturan keamanan pada SECURITY_ARCHITECTURE.md.
 
 ### 3.10 Icons, Images & Asset Management
 
@@ -1066,7 +1066,7 @@ Frontend harus mengutamakan pengalaman pengguna dan efisiensi pemuatan aplikasi.
 | INP | ≤ 200 ms |
 | CLS | ≤ 0.1 |
 
-Target Core Web Vitals mengikuti pengukuran pengalaman pengguna pada persentil ke-75. Detail validasi mengikuti TESTING.md.
+Target Core Web Vitals mengikuti pengukuran pengalaman pengguna pada persentil ke-75. Detail validasi mengikuti TESTING_STRATEGY.md.
 
 ### 3.15 Frontend Development Structure
 
@@ -1468,7 +1468,7 @@ Frontend Next.js dan backend NestJS akan dikembangkan sebagai aplikasi terpisah 
 - [NestJS Official Documentation — Providers](https://docs.nestjs.com/providers)
 - [NestJS Official Documentation — HTTP Adapters & Performance](https://docs.nestjs.com/techniques/performance)
 - [NestJS Official Documentation — Migration Guide](https://docs.nestjs.com/migration-guide)
-- [NestJS Official GitHub Releases](https://github.com/nestjs/nest/releases) 
+- [NestJS Official GitHub Releases](https://github.com/nestjs/nest/releases)
 
 # 05. Database & ORM
 
@@ -2739,827 +2739,7 @@ Dengan keputusan ini, TORQMETRA memiliki fondasi API yang terstruktur, terdokume
 - [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
 - [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
 - [RFC 9457 — Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html)
-- [OWASP API Security Top 10](https://owasp.org/www-project-api-security/) 
-
-# 06. API & Integration
-
-**Status:** Draft for Review
-
-## 6.1. API & Integration Overview
-
-API (Application Programming Interface) merupakan mekanisme komunikasi antara frontend, backend, dan layanan eksternal yang digunakan oleh TORQMETRA.
-
-API menjadi penghubung agar setiap bagian aplikasi dapat bertukar data dan menjalankan fungsi tanpa harus mengetahui detail implementasi internal masing-masing komponen.
-
-TORQMETRA menggunakan pendekatan **RESTful API** sebagai standar komunikasi utama dengan format pertukaran data JSON.
-
-Teknologi utama yang dipilih:
-
-| Component | Technology | Responsibility |
-|---|---|---|
-| API Architecture | RESTful API | Standar komunikasi aplikasi |
-| Communication Protocol | HTTP/HTTPS | Mengirim dan menerima request serta response |
-| Data Exchange Format | JSON | Format pertukaran data |
-| API Versioning | URI Versioning | Mengelola versi endpoint |
-| API Documentation | OpenAPI + Swagger | Dokumentasi dan kontrak API |
-| Request Validation | Zod + NestJS StandardSchemaValidationPipe | Validasi input API |
-| HTTP Client | `@nestjs/http-client` | Menghubungkan backend dengan layanan eksternal |
-| Real-time Communication | SSE / WebSocket selectively | Komunikasi dan pembaruan data real-time |
-| API Security | HTTPS, authentication, authorization, CORS, rate limiting | Melindungi komunikasi API |
-
-**Prinsip utama:** API harus memiliki kontrak yang jelas, konsisten, terdokumentasi, dan aman. Frontend maupun layanan eksternal tidak boleh bergantung pada detail internal database atau struktur kode backend.
-
-## 6.2. RESTful API — Primary API Architecture
-
-TORQMETRA menggunakan RESTful API sebagai pendekatan utama komunikasi antara frontend dan backend.
-
-REST (Representational State Transfer) merupakan pendekatan arsitektur komunikasi yang menggunakan standar HTTP untuk mengakses dan mengelola resource.
-
-REST dipilih karena:
-
-- Memiliki standar komunikasi yang umum digunakan dalam pengembangan aplikasi web.
-- Mendukung berbagai jenis client, tidak hanya frontend Next.js.
-- Memisahkan frontend dan backend sehingga keduanya dapat dikembangkan secara independen.
-- Mendukung integrasi dengan layanan eksternal.
-- Memiliki mekanisme HTTP method dan status code yang terstandardisasi.
-- Mudah didokumentasikan menggunakan OpenAPI.
-- Cocok untuk kebutuhan CRUD, pencarian, filtering, dan pengelolaan data kendaraan TORQMETRA.
-
-### Perbandingan API Architecture
-
-| Technology | Characteristics | Decision |
-|---|---|---|
-| REST API | Menggunakan HTTP method, resource endpoint, dan response terstruktur | **Selected** |
-| GraphQL | Memungkinkan client menentukan data yang ingin diambil melalui query | Alternative |
-| tRPC | Menyediakan komunikasi yang sangat terintegrasi dengan TypeScript | Deferred |
-| gRPC | Menggunakan komunikasi berbasis RPC dan Protobuf, cocok untuk kebutuhan service-to-service tertentu | Deferred |
-
-### Mengapa tidak menggunakan GraphQL?
-
-GraphQL berguna ketika aplikasi memiliki kebutuhan pengambilan data yang sangat fleksibel dan hubungan data yang kompleks dari perspektif client.
-
-Namun, kebutuhan utama TORQMETRA masih dapat ditangani dengan REST API.
-
-Endpoint dapat dirancang secara terstruktur untuk mengambil data kendaraan, spesifikasi, perbandingan, dan informasi lainnya tanpa memperkenalkan kompleksitas schema, resolver, dan query management GraphQL sejak awal.
-
-GraphQL dapat dievaluasi kembali apabila kebutuhan frontend berkembang menjadi sangat kompleks.
-
-### Mengapa tidak menggunakan tRPC?
-
-tRPC memberikan pengalaman pengembangan TypeScript yang terintegrasi antara client dan server.
-
-Namun, TORQMETRA ingin mempertahankan API contract yang dapat dikonsumsi oleh berbagai client dan layanan eksternal tanpa harus bergantung pada ekosistem TypeScript tertentu.
-
-REST lebih sesuai dengan tujuan tersebut.
-
-## 6.3. API Communication Flow
-
-Frontend Next.js dan backend NestJS berkomunikasi melalui HTTP/HTTPS.
-
-Alur komunikasi secara umum:
-
-1. Pengguna melakukan interaksi pada frontend TORQMETRA.
-2. Frontend membuat HTTP request menuju backend API.
-3. Backend menerima request melalui controller.
-4. Backend melakukan autentikasi, otorisasi, dan validasi data.
-5. Application Service menjalankan business logic.
-6. Backend mengakses database atau layanan eksternal apabila diperlukan.
-7. Backend mengembalikan response sesuai kontrak API.
-8. Frontend mengolah dan menampilkan hasilnya kepada pengguna.
-
-### Communication Architecture
-
-```text
-User
-  |
-  v
-Next.js Frontend
-  |
-  | HTTP / HTTPS + JSON
-  v
-NestJS Backend
-  |
-  +---- Authentication & Authorization
-  |
-  +---- Request Validation
-  |
-  +---- Application Services
-  |
-  +---- PostgreSQL
-  |
-  +---- External Services
-          |
-          +---- AI Provider
-          +---- Automotive Data Sources
-          +---- Object Storage
-          +---- Other Integrations
-```
-
-Frontend dapat melakukan request dari browser maupun dari sisi server Next.js sesuai kebutuhan halaman.
-
-Next.js Route Handlers dapat digunakan sebagai Backend-for-Frontend (BFF) apabila dibutuhkan untuk kebutuhan proxy, session handling, atau integrasi yang spesifik dengan frontend.
-
-Namun, Next.js tidak boleh menduplikasi business logic utama yang sudah menjadi tanggung jawab NestJS.
-
-## 6.4. API Base URL & Versioning
-
-TORQMETRA menggunakan **URI Versioning** untuk membedakan versi API.
-
-Format dasar:
-
-```text
-/api/v1/
-```
-
-Contoh endpoint:
-
-```text
-/api/v1/vehicles
-/api/v1/users
-/api/v1/garage
-/api/v1/comparisons
-/api/v1/ai
-/api/v1/simulator
-```
-
-Dengan adanya versioning, perubahan API yang berpotensi merusak kompatibilitas client dapat diperkenalkan melalui versi baru.
-
-Contoh:
-
-```text
-/api/v1/vehicles
-/api/v2/vehicles
-```
-
-### Versioning Principles
-
-- Versi pertama menggunakan `/api/v1`.
-- Perubahan yang tidak merusak kompatibilitas tidak harus membuat versi API baru.
-- Perubahan breaking changes harus memiliki strategi migrasi.
-- Versi lama tidak boleh dihapus secara tiba-tiba jika masih digunakan oleh client.
-- Setiap versi harus memiliki dokumentasi dan pengujian yang sesuai.
-- Endpoint yang tidak lagi didukung harus memiliki jadwal deprecation yang jelas.
-
-NestJS menyediakan beberapa mekanisme versioning, seperti URI, Header, Media Type, dan Custom Versioning. URI Versioning dipilih karena mudah dikenali, dipahami, dan digunakan oleh berbagai client.
-
-## 6.5. HTTP Methods & Status Codes
-
-TORQMETRA menggunakan HTTP methods sesuai fungsi masing-masing operasi.
-
-### HTTP Methods
-
-| Method | Function | Example |
-|---|---|---|
-| GET | Mengambil data | Mengambil detail kendaraan |
-| POST | Membuat resource atau menjalankan operasi | Menambahkan kendaraan ke garasi |
-| PUT | Mengganti representasi resource secara keseluruhan | Memperbarui seluruh konfigurasi tertentu |
-| PATCH | Memperbarui sebagian data | Mengubah informasi profil |
-| DELETE | Menghapus resource | Menghapus kendaraan dari garasi |
-
-Penggunaan HTTP methods harus konsisten dengan semantik HTTP.
-
-Contohnya, GET tidak boleh digunakan untuk menjalankan operasi yang mengubah data.
-
-Operasi yang dapat diulang dengan aman perlu dirancang dengan memperhatikan sifat idempotency. PUT dan DELETE secara semantik bersifat idempotent, sedangkan POST tidak otomatis memiliki sifat tersebut.
-
-### HTTP Status Codes
-
-| Status Code | Meaning | Example |
-|---|---|---|
-| 200 | OK | Permintaan berhasil |
-| 201 | Created | Resource berhasil dibuat |
-| 202 | Accepted | Proses diterima dan berjalan secara asynchronous |
-| 204 | No Content | Operasi berhasil tanpa response body |
-| 400 | Bad Request | Request tidak valid |
-| 401 | Unauthorized | Pengguna belum terautentikasi atau kredensial tidak valid |
-| 403 | Forbidden | Pengguna tidak memiliki hak akses |
-| 404 | Not Found | Resource tidak ditemukan |
-| 409 | Conflict | Terjadi konflik data |
-| 422 | Unprocessable Content | Data tidak dapat diproses berdasarkan aturan aplikasi |
-| 429 | Too Many Requests | Request melewati batas yang diizinkan |
-| 500 | Internal Server Error | Terjadi kesalahan internal server |
-| 502 / 503 | Bad Gateway / Service Unavailable | Gangguan komunikasi atau layanan tidak tersedia |
-
-Backend harus mengembalikan status code yang sesuai, bukan selalu menggunakan status 200 untuk seluruh kondisi.
-
-## 6.6. Request & Response Data Format
-
-TORQMETRA menggunakan **JSON** sebagai format utama pertukaran data API.
-
-JSON dipilih karena mudah digunakan oleh JavaScript dan TypeScript serta didukung oleh berbagai bahasa pemrograman dan layanan eksternal.
-
-### Request Example
-
-Contoh request untuk menambahkan kendaraan ke Personal Garage:
-
-```json
-{
-  "vehicleId": "vehicle-001",
-  "nickname": "My Daily Car"
-}
-```
-
-### Successful Response Example
-
-Response berhasil menggunakan struktur yang konsisten:
-
-```json
-{
-  "data": {
-    "id": "garage-001",
-    "vehicleId": "vehicle-001",
-    "nickname": "My Daily Car"
-  },
-  "meta": {
-    "timestamp": "2026-12-15T10:30:00Z",
-    "requestId": "req-123456"
-  }
-}
-```
-
-Field `meta` dapat digunakan untuk informasi tambahan yang relevan. Tidak semua response harus memiliki metadata apabila tidak dibutuhkan.
-
-### Response Principles
-
-- Memisahkan informasi data utama dengan metadata tambahan.
-- Menggunakan nama property yang konsisten.
-- Menggunakan format tanggal dan waktu ISO 8601 dalam UTC.
-- Tidak mengirim seluruh struktur database kepada frontend.
-- Tidak menampilkan data sensitif yang tidak diperlukan.
-- Menggunakan tipe data yang sesuai.
-- Menjaga struktur response agar konsisten antarendpoint.
-
-Response API harus menggunakan DTO atau response model yang dirancang untuk kebutuhan client, bukan langsung mengembalikan object database.
-
-## 6.7. API Error Handling
-
-TORQMETRA menggunakan standar **RFC 9457 — Problem Details for HTTP APIs** sebagai dasar format error response.
-
-Standar ini menyediakan format error yang dapat dipahami oleh client dan sistem secara konsisten.
-
-Contoh error response:
-
-```json
-{
-  "type": "https://torqmetra.example/problems/validation-error",
-  "title": "Validation Error",
-  "status": 400,
-  "detail": "The submitted vehicle data is invalid.",
-  "instance": "/api/v1/vehicles",
-  "code": "VALIDATION_ERROR",
-  "requestId": "req-123456"
-}
-```
-
-Field tambahan seperti `code` dan `requestId` dapat ditambahkan untuk membantu frontend mengidentifikasi jenis kesalahan dan tim pengembang melakukan penelusuran.
-
-### Error Handling Principles
-
-- Menggunakan HTTP status code yang sesuai.
-- Memiliki error code yang konsisten dan mudah dikenali.
-- Tidak mengirim stack trace ke client.
-- Tidak mengungkapkan kredensial, query sensitif, maupun struktur internal server.
-- Memisahkan error validasi, autentikasi, otorisasi, dan server.
-- Menyediakan informasi yang cukup bagi frontend untuk menampilkan pesan yang sesuai.
-- Mencatat error internal melalui logging backend.
-
-Frontend harus dapat membedakan kesalahan yang berasal dari input pengguna, hak akses, gangguan layanan eksternal, dan kesalahan internal server.
-
-## 6.8. Request Validation & Data Transfer Objects
-
-TORQMETRA menggunakan **Zod** sebagai teknologi validasi schema untuk request API, melalui `StandardSchemaValidationPipe` yang tersedia pada NestJS.
-
-Keputusan ini menyelaraskan pendekatan validasi backend dengan penggunaan Zod pada frontend yang sudah ditentukan dalam Section 03.
-
-### Why Zod?
-
-- Mendukung validasi data secara runtime.
-- Mendukung TypeScript type inference.
-- Memiliki schema yang dapat digunakan untuk menghasilkan tipe data.
-- Mendukung validasi object, array, string, number, dan data kompleks.
-- Mengurangi ketergantungan pada beberapa library validasi dengan pendekatan berbeda.
-- Memudahkan penyelarasan kontrak request antara frontend dan backend.
-
-### Validation Example
-
-```typescript
-import { z } from 'zod';
-
-export const CreateGarageVehicleSchema = z.object({
-  vehicleId: z.string().min(1),
-  nickname: z.string().max(50).optional()
-});
-
-export type CreateGarageVehicleDto =
-  z.infer<typeof CreateGarageVehicleSchema>;
-```
-
-Schema tersebut dapat digunakan untuk memeriksa apakah data yang dikirim pengguna sesuai dengan ketentuan sebelum diproses lebih lanjut.
-
-### Validation Rules
-
-- Seluruh input dari client harus divalidasi di backend.
-- Validasi frontend tidak boleh menjadi satu-satunya mekanisme validasi.
-- Request body, query parameter, dan path parameter harus diperiksa sesuai kebutuhannya.
-- Data yang tidak dikenal harus ditangani secara eksplisit.
-- Validasi format harus disertai pemeriksaan business rules.
-- Data yang diterima tidak boleh langsung dianggap aman hanya karena memiliki TypeScript type.
-- Data Transfer Objects harus dipisahkan dari database schema.
-
-Schema API dapat dibagikan antara frontend dan backend apabila struktur serta aturan penggunaannya memang sama. Namun, schema form frontend, API contract, dan database model tidak harus selalu identik.
-
-## 6.9. API Documentation — OpenAPI & Swagger
-
-TORQMETRA menggunakan **OpenAPI Specification** sebagai standar dokumentasi kontrak REST API.
-
-Untuk menghasilkan dokumentasi tersebut, backend menggunakan:
-
-- `@nestjs/swagger`
-- Swagger UI
-- OpenAPI Specification
-
-OpenAPI memungkinkan struktur endpoint, parameter, request body, response, serta authentication scheme dijelaskan secara terstandardisasi.
-
-Swagger UI digunakan untuk menampilkan dokumentasi API dalam bentuk antarmuka yang dapat dibaca dan diuji oleh developer.
-
-### Documentation Example
-
-Contoh dokumentasi endpoint:
-
-```text
-GET /api/v1/vehicles/{id}
-
-Description:
-Retrieve detailed information about a vehicle.
-
-Parameters:
-- id: Vehicle identifier
-
-Responses:
-- 200: Vehicle information retrieved
-- 404: Vehicle not found
-- 500: Internal server error
-```
-
-### Documentation Rules
-
-- Setiap endpoint harus memiliki deskripsi.
-- Request parameter dan request body harus didokumentasikan.
-- Response sukses dan error harus dijelaskan.
-- Authentication requirement harus dicantumkan.
-- Contoh request dan response harus sesuai dengan implementasi.
-- Dokumentasi harus diperbarui ketika API mengalami perubahan.
-- API documentation harus konsisten dengan kontrak yang benar-benar digunakan backend.
-
-Dokumentasi API dapat digunakan untuk membantu developer memahami integrasi tanpa harus membaca seluruh source code backend.
-
-**Security Note:** Swagger UI dan file OpenAPI internal tidak boleh secara otomatis terbuka untuk publik di lingkungan produksi apabila mengungkapkan endpoint administratif atau informasi internal. Aksesnya perlu dibatasi sesuai kebijakan TORQMETRA.
-
-## 6.10. API Pagination, Filtering & Sorting
-
-Katalog TORQMETRA akan memiliki banyak data kendaraan dari berbagai negara, merek, model, generasi, dan varian.
-
-Untuk itu, API harus mendukung pagination, filtering, dan sorting.
-
-### Pagination
-
-Pagination digunakan untuk membagi hasil query menjadi beberapa bagian agar backend tidak harus mengirim seluruh data sekaligus.
-
-Contoh:
-
-```text
-GET /api/v1/vehicles?page=1&limit=20
-```
-
-Contoh response:
-
-```json
-{
-  "data": [],
-  "meta": {
-    "page": 1,
-    "limit": 20,
-    "totalItems": 500,
-    "totalPages": 25
-  }
-}
-```
-
-Pagination berbasis page dan limit dapat digunakan untuk halaman katalog dan pengelolaan data administratif.
-
-Untuk daftar aktivitas berjumlah besar atau data yang terus berubah, cursor-based pagination dapat digunakan apabila memberikan hasil dan performa yang lebih baik.
-
-### Filtering
-
-Contoh:
-
-```text
-GET /api/v1/vehicles?brand=Toyota&year=2026&type=SUV
-```
-
-Filtering dapat dilakukan berdasarkan:
-
-- Brand.
-- Model.
-- Model year.
-- Vehicle type.
-- Engine type.
-- Transmission.
-- Drivetrain.
-- Fuel type.
-- Market atau country.
-
-### Sorting
-
-Contoh:
-
-```text
-GET /api/v1/vehicles?sortBy=releaseYear&order=desc
-```
-
-Parameter sorting harus menggunakan daftar field yang diizinkan backend. Jangan langsung menggunakan nama kolom database dari input pengguna.
-
-### Search
-
-API harus menyediakan pencarian berdasarkan kebutuhan fitur, misalnya:
-
-- Nama brand.
-- Nama model.
-- Nama kendaraan.
-- Kategori kendaraan.
-- Spesifikasi tertentu.
-
-Teknologi pencarian khusus belum ditentukan dalam bagian ini. Implementasi awal dapat memanfaatkan kemampuan PostgreSQL, kemudian dievaluasi berdasarkan performa dan kebutuhan pencarian.
-
-## 6.11. Authentication & Authorization Integration
-
-API harus menerapkan autentikasi dan otorisasi pada seluruh endpoint yang membutuhkan perlindungan.
-
-Authentication memastikan identitas pengguna, sedangkan authorization menentukan tindakan dan data yang boleh diakses pengguna tersebut.
-
-### Authentication
-
-TORQMETRA menggunakan konsep token-based authentication untuk komunikasi API yang membutuhkan autentikasi.
-
-Format standar pengiriman access token:
-
-```http
-Authorization: Bearer <access-token>
-```
-
-Token harus memiliki masa berlaku dan mekanisme pembaruan yang aman.
-
-Untuk lingkungan browser, token sensitif tidak boleh disimpan sembarangan pada localStorage. Mekanisme penyimpanan, refresh token, cookie Secure, HttpOnly, SameSite, serta perlindungan CSRF perlu ditentukan dan diuji dalam implementasi authentication.
-
-### Authorization
-
-Hak akses dikelola oleh backend melalui role dan permission.
-
-Contoh role:
-
-| Role | Access |
-|---|---|
-| Guest | Mengakses fitur dan data publik |
-| User | Mengelola profil, Personal Garage, dan aktivitas pribadi |
-| Admin | Mengelola data, pengguna, konten, dan administrasi |
-
-Contoh:
-
-- User hanya dapat melihat dan mengubah kendaraan yang dimiliki dalam Personal Garage miliknya.
-- User tidak boleh mengakses data administratif.
-- Admin dapat melakukan tindakan administratif sesuai permission.
-- Endpoint sensitif harus melakukan pemeriksaan hak akses meskipun frontend sudah menyembunyikan fitur tersebut.
-
-Pemeriksaan authorization harus dilakukan pada tingkat fungsi, resource, dan property sesuai kebutuhan. Mengetahui ID suatu resource tidak berarti pengguna otomatis berhak mengaksesnya.
-
-## 6.12. Third-Party API Integration
-
-TORQMETRA akan terhubung dengan beberapa layanan eksternal.
-
-Untuk menjaga agar backend tidak terikat langsung dengan satu penyedia layanan, integrasi menggunakan pendekatan modular dan provider abstraction.
-
-### External Integration Categories
-
-| Integration | Purpose | Status |
-|---|---|---|
-| AI Provider API | Memproses permintaan AI Assistant | Required; provider dibahas pada Section 07 |
-| Automotive Data Sources | Mendapatkan dan memperkaya informasi kendaraan | Required; provider dievaluasi berdasarkan kredibilitas dan lisensi data |
-| Object Storage API | Mengelola gambar dan file media | Required; provider dibahas pada Section 10 |
-| Authentication Provider | Mendukung OAuth atau external identity provider jika diperlukan | Optional |
-| Mapping / Geographic API | Mendukung fitur peta dan eksplorasi lokasi otomotif apabila diperlukan | Optional |
-| Analytics Integration | Mengumpulkan data penggunaan dan insight aplikasi | Evaluated later |
-
-### Integration Principles
-
-- Integrasi eksternal harus dilakukan melalui backend atau mekanisme server-side yang aman.
-- API key dan credential tidak boleh ditempatkan pada source code frontend.
-- Setiap integrasi harus mempunyai konfigurasi sendiri.
-- Response eksternal harus divalidasi sebelum diproses.
-- Backend harus menangani timeout, error, dan layanan eksternal yang tidak tersedia.
-- Penggunaan layanan eksternal harus memperhatikan rate limit dan ketentuan penggunaannya.
-- Integrasi harus menggunakan abstraction agar provider dapat diganti tanpa mengubah seluruh business logic.
-- Hindari membuat ketergantungan berlebihan terhadap satu penyedia eksternal.
-
-## 6.13. External HTTP Client — NestJS HTTP Client
-
-Untuk mengirim request dari backend kepada layanan eksternal, TORQMETRA menggunakan **`@nestjs/http-client`**.
-
-Paket ini merupakan HTTP client resmi dalam ekosistem NestJS yang menggunakan native Fetch API Node.js.
-
-Fitur yang disediakan meliputi:
-
-- Base URL.
-- Default headers.
-- JSON request dan response.
-- Query dan path parameters.
-- Typed responses.
-- Timeout.
-- Retry.
-- Interceptors.
-- Named clients.
-
-Alasan pemilihan:
-
-- Terintegrasi dengan sistem dependency injection NestJS.
-- Menggunakan native Fetch API.
-- Tidak memerlukan Axios sebagai dependency utama.
-- Menyediakan pengaturan HTTP client yang dapat disesuaikan untuk setiap penyedia layanan.
-- Mendukung pengelolaan komunikasi eksternal secara terstruktur.
-
-### External Request Rules
-
-1. Setiap integrasi harus memiliki timeout.
-2. Retry hanya dilakukan ketika operasi dan kondisi kegagalan memungkinkan.
-3. Jangan melakukan retry otomatis terhadap operasi non-idempotent tanpa mekanisme pencegahan duplikasi.
-4. Error eksternal harus ditangani tanpa membocorkan detail sensitif.
-5. Log integrasi tidak boleh mencatat API key, access token, atau informasi rahasia.
-6. Endpoint eksternal yang dapat diakses harus dibatasi dan divalidasi untuk menghindari penyalahgunaan SSRF.
-7. Setiap provider harus dapat dimonitor secara terpisah.
-
-Untuk penggunaan HTTP client lama berbasis Axios melalui `@nestjs/axios`, migrasi atau pemakaiannya hanya dipertimbangkan apabila ada kebutuhan kompatibilitas tertentu.
-
-## 6.14. Asynchronous API & Background Integration
-
-Beberapa fitur TORQMETRA membutuhkan proses yang tidak selalu dapat diselesaikan dalam satu HTTP request.
-
-Contoh:
-
-- AI image analysis.
-- Pemrosesan gambar kendaraan.
-- Import data katalog dalam jumlah besar.
-- Sinkronisasi data dari sumber eksternal.
-- Proses analitik atau laporan.
-- Pemrosesan hasil simulator yang membutuhkan pekerjaan tambahan.
-
-Untuk proses tersebut, API dapat menggunakan pendekatan asynchronous.
-
-### Example Workflow
-
-```text
-Frontend
-   |
-   v
-POST /api/v1/ai/analysis
-   |
-   v
-NestJS Backend
-   |
-   v
-Create Analysis Request
-   |
-   v
-Background Processing
-   |
-   v
-AI Provider / Worker
-   |
-   v
-Store Result
-   |
-   v
-Frontend Retrieves Result
-```
-
-Backend dapat mengembalikan status `202 Accepted` ketika pekerjaan sudah diterima tetapi belum selesai.
-
-Frontend kemudian dapat memeriksa status pekerjaan melalui endpoint yang disediakan.
-
-Untuk operasi penting yang mungkin dikirim ulang akibat gangguan jaringan, gunakan idempotency mechanism sesuai kebutuhan agar tidak menghasilkan pekerjaan ganda.
-
-Teknologi queue, worker, dan message broker belum ditentukan pada bagian ini karena pemilihan infrastrukturnya dibahas lebih lanjut.
-
-## 6.15. Real-Time Communication
-
-Tidak semua fitur TORQMETRA membutuhkan komunikasi real-time.
-
-REST API tetap menjadi transport utama. Teknologi tambahan hanya digunakan ketika kebutuhan interaksi memang membenarkannya.
-
-### Server-Sent Events (SSE)
-
-SSE digunakan untuk komunikasi satu arah dari server menuju client melalui koneksi HTTP.
-
-SSE dapat dipertimbangkan untuk:
-
-- Streaming hasil teks AI Assistant.
-- Status pemrosesan AI.
-- Progress pekerjaan background.
-- Notifikasi atau pembaruan informasi dari server.
-
-SSE cocok ketika client hanya perlu menerima pembaruan dari server dan tidak harus mengirim pesan dua arah melalui koneksi yang sama.
-
-### WebSocket
-
-WebSocket memungkinkan komunikasi dua arah melalui koneksi yang tetap terbuka.
-
-Teknologi ini dapat dipertimbangkan apabila TORQMETRA mengembangkan kebutuhan seperti:
-
-- Multiplayer racing simulation.
-- Sinkronisasi kondisi balapan.
-- Komunikasi antarpartisipan.
-- Update posisi atau status balapan secara real-time.
-- Live interaction yang membutuhkan komunikasi dua arah dan latensi rendah.
-
-NestJS menyediakan WebSocket Gateway dan mendukung integrasi dengan Socket.IO maupun `ws`.
-
-### Real-Time Technology Decision
-
-| Technology | Function | Decision |
-|---|---|---|
-| REST API | Komunikasi request-response utama | **Selected** |
-| SSE | Streaming dan pembaruan satu arah dari server | Selectively used |
-| WebSocket | Komunikasi dua arah real-time | Deferred until required |
-| Polling | Memeriksa status proses secara berkala | Acceptable for simple status updates |
-| MQTT / Kafka / Other Messaging | Komunikasi dan event processing khusus | Deferred |
-
-**Catatan:** Fitur racing simulator belum otomatis berarti harus menggunakan WebSocket. Kebutuhan multiplayer, sinkronisasi, serta model eksekusi simulator harus dipastikan terlebih dahulu. Apabila kebutuhan komunikasi dua arah sudah jelas, Socket.IO dapat dievaluasi sebagai pilihan awal karena mendukung event, room, dan mekanisme koneksi tambahan.
-
-## 6.16. Webhook Integration
-
-Webhook dapat digunakan untuk menerima pemberitahuan atau event dari layanan eksternal tanpa harus terus-menerus melakukan polling.
-
-Contoh penggunaannya:
-
-- Pemberitahuan penyelesaian proses dari provider eksternal.
-- Notifikasi perubahan status pekerjaan.
-- Pemberitahuan status layanan tertentu.
-- Integrasi dengan sistem pihak ketiga yang mendukung webhook.
-
-### Webhook Security Rules
-
-- Memverifikasi signature dari penyedia layanan.
-- Memeriksa timestamp dan mencegah replay attack.
-- Memvalidasi struktur payload.
-- Membatasi endpoint webhook sesuai kebutuhan.
-- Menggunakan mekanisme idempotency untuk mencegah pemrosesan event duplikat.
-- Tidak mempercayai payload hanya karena berasal dari URL webhook yang dikenal.
-- Menyimpan log event yang relevan tanpa mengekspos data sensitif.
-
-Webhook diproses melalui backend dan harus mengikuti aturan keamanan yang sama dengan endpoint API lainnya.
-
-## 6.17. API Security Principles
-
-Keamanan API menjadi salah satu fondasi penting TORQMETRA.
-
-API dapat menjadi pintu masuk menuju data kendaraan, informasi akun, serta fungsi administratif dan layanan internal.
-
-Standar keamanan yang diterapkan:
-
-1. **HTTPS:** Semua komunikasi API di lingkungan produksi harus menggunakan HTTPS.
-2. **Authentication:** Memeriksa identitas pengguna sebelum mengakses endpoint yang dilindungi.
-3. **Authorization:** Memeriksa role, permission, kepemilikan resource, dan akses property.
-4. **Input Validation:** Memvalidasi seluruh input menggunakan schema.
-5. **Rate Limiting:** Membatasi jumlah request dalam periode tertentu.
-6. **CORS:** Mengizinkan origin frontend yang telah ditentukan.
-7. **CSRF Protection:** Melindungi endpoint yang menggunakan mekanisme autentikasi berbasis cookie.
-8. **Secure Error Handling:** Tidak mengekspos stack trace dan informasi internal.
-9. **Secret Protection:** Menyimpan token serta API key di lingkungan server yang aman.
-10. **Request Logging:** Mencatat informasi request penting tanpa menyimpan credential atau data sensitif.
-11. **Payload Limitation:** Membatasi ukuran request, file, dan parameter tertentu.
-12. **External API Validation:** Tidak mempercayai seluruh response dari layanan eksternal.
-
-### CORS Configuration
-
-CORS digunakan untuk mengatur origin yang boleh melakukan komunikasi melalui browser.
-
-TORQMETRA harus menggunakan daftar origin frontend yang diizinkan, terutama pada lingkungan produksi.
-
-Jangan menggunakan konfigurasi wildcard secara sembarangan, khususnya ketika request melibatkan credential.
-
-### Rate Limiting
-
-Rate limiting diterapkan berdasarkan risiko dan jenis endpoint.
-
-Contohnya:
-
-- Login dan registrasi.
-- AI Assistant.
-- Upload gambar.
-- Endpoint pencarian.
-- Endpoint administratif.
-- Endpoint publik yang berpotensi menerima request berlebihan.
-
-Batas request harus disesuaikan berdasarkan kebutuhan fitur dan perilaku pengguna, bukan menggunakan satu angka yang sama untuk seluruh endpoint.
-
-Untuk implementasi awal, NestJS menyediakan integrasi melalui `@nestjs/throttler`.
-
-### Security Reference
-
-Implementasi keamanan API harus memperhatikan OWASP API Security Top 10, terutama:
-
-- Broken Object Level Authorization.
-- Broken Authentication.
-- Broken Object Property Level Authorization.
-- Unrestricted Resource Consumption.
-- Broken Function Level Authorization.
-- Server Side Request Forgery.
-- Unsafe Consumption of APIs.
-
-API tidak cukup hanya memiliki authentication. Setiap operasi juga harus memeriksa apakah pengguna berhak mengakses resource dan melakukan tindakan yang diminta.
-
-## 6.18. API Reliability & Testing
-
-API TORQMETRA harus dapat diuji dan dipantau agar perubahan backend tidak merusak fungsi frontend maupun integrasi eksternal.
-
-Prinsip yang diterapkan:
-
-- Unit testing untuk business logic.
-- Integration testing untuk komunikasi antarmodul dan database.
-- End-to-end testing untuk alur request dan response.
-- Contract testing untuk memastikan kesesuaian antara implementasi dan kontrak API.
-- Pengujian autentikasi dan otorisasi.
-- Pengujian validasi request.
-- Pengujian penanganan error.
-- Pengujian batas request dan rate limiting.
-- Pengujian timeout dan kegagalan layanan eksternal.
-
-Setiap API yang digunakan frontend harus mempunyai perilaku yang dapat diprediksi, termasuk saat request gagal atau layanan eksternal tidak tersedia.
-
-Tools testing dan monitoring yang lebih spesifik akan ditentukan pada bagian Supporting Tools serta Infrastructure & Deployment.
-
-## 6.19. Deferred Technologies & API Decisions
-
-Teknologi dan pendekatan berikut belum menjadi bagian dari stack utama.
-
-| Technology / Approach | Status | Reason |
-|---|---|---|
-| REST API | Selected | Standar komunikasi utama |
-| GraphQL | Deferred | Belum ada kebutuhan query fleksibel yang membenarkan kompleksitas tambahannya |
-| tRPC | Not selected | Tidak menjadi standar utama komunikasi lintas client |
-| gRPC | Deferred | Belum ada kebutuhan service-to-service khusus |
-| WebSocket | Deferred until required | Bergantung pada kebutuhan real-time simulator |
-| SSE | Selectively used | Untuk streaming dan update server-to-client |
-| MQTT / Kafka | Deferred | Belum diperlukan pada tahap awal |
-| Multiple API Gateways | Not recommended initially | Menambah kompleksitas yang belum dibutuhkan |
-| Multiple External API Providers | Evaluated per integration | Dipilih berdasarkan kebutuhan dan kualitas layanan |
-
-## 6.20. Final API & Integration Stack
-
-Berikut keputusan utama API dan integrasi TORQMETRA:
-
-| Category | Selected Technology |
-|---|---|
-| API Architecture | RESTful API |
-| Communication Protocol | HTTP / HTTPS |
-| Data Exchange | JSON |
-| API Versioning | URI Versioning (`/api/v1`) |
-| API Documentation | OpenAPI + Swagger |
-| API Framework Integration | NestJS Controllers, Providers, Pipes, Guards, Interceptors |
-| Request Validation | Zod + StandardSchemaValidationPipe |
-| Success Response | Consistent JSON Response Structure |
-| Error Response | RFC 9457 Problem Details |
-| External HTTP Client | `@nestjs/http-client` |
-| Authentication Transport | Bearer Access Token; secure refresh mechanism to be finalized |
-| Real-Time Communication | SSE selectively; WebSocket when required |
-| Webhook | Verified and validated webhook integration |
-| API Security | HTTPS, CORS, authorization, validation, rate limiting, and CSRF protection where applicable |
-
-### Final Decision
-
-TORQMETRA menggunakan RESTful API berbasis HTTP/HTTPS dengan JSON sebagai standar komunikasi utama antara frontend Next.js dan backend NestJS.
-
-API menggunakan URI Versioning, dokumentasi OpenAPI, serta validasi request berbasis Zod. Format error mengikuti RFC 9457 agar komunikasi antara client dan server konsisten.
-
-Integrasi layanan eksternal dikelola melalui `@nestjs/http-client` dan struktur provider yang modular. Koneksi real-time menggunakan SSE atau WebSocket secara selektif sesuai kebutuhan fitur, bukan sebagai pengganti REST API.
-
-Keamanan API harus mencakup autentikasi, otorisasi, validasi input, pembatasan request, pengelolaan credential, dan pemeriksaan terhadap seluruh integrasi eksternal.
-
-Dengan keputusan ini, TORQMETRA memiliki fondasi API yang terstruktur, terdokumentasi, dan dapat dikembangkan untuk mendukung fitur katalog kendaraan, Personal Garage, AI Assistant, simulator, serta kebutuhan integrasi di masa depan.
-
-### Official References
-
-- [NestJS — Official Documentation](https://docs.nestjs.com/)
-- [NestJS — HTTP Client](https://docs.nestjs.com/application/http-client)
-- [NestJS — Validation](https://docs.nestjs.com/application/validation)
-- [NestJS — OpenAPI / Swagger](https://docs.nestjs.com/openapi/introduction)
-- [NestJS — Versioning](https://docs.nestjs.com/http/versioning)
-- [NestJS — CORS](https://docs.nestjs.com/security/cors)
-- [NestJS — Rate Limiting](https://docs.nestjs.com/security/rate-limiting)
-- [NestJS — Server-Sent Events](https://docs.nestjs.com/techniques/server-sent-events)
-- [NestJS — WebSocket Gateways](https://docs.nestjs.com/websockets/gateways)
-- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [RFC 9110 — HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
-- [RFC 9457 — Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html)
-- [OWASP API Security Top 10](https://owasp.org/www-project-api-security/) 
+- [OWASP API Security Top 10](https://owasp.org/www-project-api-security/)
 
 # 07. AI & Machine Learning
 
@@ -4788,7 +3968,7 @@ Fitur ini memungkinkan pengguna melihat dan mengeksplorasi kendaraan secara inte
 
 | Feature | Description |
 |---|---|
-| 360° Vehicle View | Memutar kendaraan untuk melihat berbagai sudut |
+| 360Â° Vehicle View | Memutar kendaraan untuk melihat berbagai sudut |
 | Zoom & Camera Control | Memperbesar dan memperkecil objek |
 | Color Selection | Mengganti warna kendaraan jika material tersedia |
 | Component Hotspots | Menampilkan titik interaksi pada bagian kendaraan |
@@ -6174,27 +5354,27 @@ Dengan demikian, developer dapat mengatur layanan frontend, backend, database, r
 
 ```text
 TORQMETRA Infrastructure
-│
-├── frontend
-│   └── Next.js Container
-│
-├── backend
-│   └── NestJS Container
-│
-├── database
-│   └── PostgreSQL Container
-│
-├── ai-runtime
-│   └── Ollama
-│
-├── object-storage
-│   └── SeaweedFS
-│
-├── reverse-proxy
-│   └── Caddy
-│
-└── monitoring
-    └── Uptime Kuma
+â”‚
+â”œâ”€â”€ frontend
+â”‚   â””â”€â”€ Next.js Container
+â”‚
+â”œâ”€â”€ backend
+â”‚   â””â”€â”€ NestJS Container
+â”‚
+â”œâ”€â”€ database
+â”‚   â””â”€â”€ PostgreSQL Container
+â”‚
+â”œâ”€â”€ ai-runtime
+â”‚   â””â”€â”€ Ollama
+â”‚
+â”œâ”€â”€ object-storage
+â”‚   â””â”€â”€ SeaweedFS
+â”‚
+â”œâ”€â”€ reverse-proxy
+â”‚   â””â”€â”€ Caddy
+â”‚
+â””â”€â”€ monitoring
+    â””â”€â”€ Uptime Kuma
 ```
 
 ### Docker Compose Rules
@@ -6963,7 +6143,7 @@ Tidak ada layanan hosting, database, object storage, AI API, atau deployment ber
 - [Render — Free Deployment Limitations](https://render.com/docs/free)
 - [Vercel — Hobby Plan](https://vercel.com/docs/plans/hobby)
 - [Cloudflare Workers — Limits](https://developers.cloudflare.com/workers/platform/limits/)
-- [MinIO — Legal and Product Status](https://www.min.io/legal) 
+- [MinIO — Legal and Product Status](https://www.min.io/legal)
 
 # 11. Supporting Tools
 
@@ -7202,16 +6382,16 @@ Contoh struktur:
 
 ```text
 TORQMETRA/
-│
-├── apps/
-│   ├── frontend/
-│   └── backend/
-│
-├── packages/
-│   └── shared/
-│
-├── package.json
-└── pnpm-workspace.yaml
+â”‚
+â”œâ”€â”€ apps/
+â”‚   â”œâ”€â”€ frontend/
+â”‚   â””â”€â”€ backend/
+â”‚
+â”œâ”€â”€ packages/
+â”‚   â””â”€â”€ shared/
+â”‚
+â”œâ”€â”€ package.json
+â””â”€â”€ pnpm-workspace.yaml
 ```
 
 Struktur tersebut merupakan contoh. Penggunaan shared package hanya dilakukan apabila memang diperlukan.
@@ -8040,9 +7220,11 @@ Seluruh workflow didesain agar dapat dijalankan tanpa mewajibkan subscription be
 - [OWASP ZAP — Official Documentation](https://www.zaproxy.org/docs/)
 - [OWASP ZAP — GitHub Repository](https://github.com/zaproxy/zaproxy)
 - [Mermaid — Official Documentation](https://mermaid.js.org/)
-- [Notion — Official Website](https://www.notion.com/) 
+- [Notion — Official Website](https://www.notion.com/)
 
 # 12. Final Technology Stack
+
+> **Monorepo & Infrastructure Baseline:** TORQMETRA menggunakan **Monorepo (`pnpm` workspace)** dengan `apps/web/` (Next.js frontend), `apps/api/` (NestJS backend + Drizzle ORM), `packages/` (shared bila diperlukan), dan `infra/` (Docker Compose). Pengembangan lokal di Windows menggunakan **Docker Desktop + Docker Compose** dengan **PostgreSQL** sebagai service khusus ber-volume persisten. **Supabase (DB, Auth, Storage, Realtime, Edge Functions, SDK) TIDAK dipilih dan dilarang diperkenalkan ke dalam baseline ini.**
 
 **Status:** Draft for Final Review
 
@@ -8147,7 +7329,7 @@ REST API menjadi pendekatan utama komunikasi aplikasi.
 
 Backend menjadi sumber otoritatif untuk validasi, autentikasi, otorisasi, dan pemrosesan business logic.
 
-Detail endpoint, request, response, error handling, dan kontrak API akan ditetapkan dalam `API_SPEC.md`.
+Detail endpoint, request, response, error handling, dan kontrak API akan ditetapkan dalam `API_SPECIFICATION.md`.
 
 ### F. AI & Machine Learning
 
@@ -8484,11 +7666,11 @@ TECH_STACK.md menjadi sumber acuan teknologi untuk dokumen teknis berikutnya.
 | ARCHITECTURE.md | Menjelaskan struktur dan hubungan sistem |
 | TECH_STACK.md | Menetapkan teknologi yang digunakan |
 | DATA_MODEL.md | Menentukan struktur dan relasi database |
-| API_SPEC.md | Menentukan kontrak API |
-| SECURITY.md | Menentukan aturan dan mekanisme keamanan |
-| TESTING.md | Menentukan strategi dan tools pengujian |
-| DEPLOYMENT.md | Menentukan prosedur deployment |
-| IMPLEMENTATION_PLAN.md | Menentukan urutan pengembangan |
+| API_SPECIFICATION.md | Menentukan kontrak API |
+| SECURITY_ARCHITECTURE.md | Menentukan aturan dan mekanisme keamanan |
+| TESTING_STRATEGY.md | Menentukan strategi dan tools pengujian |
+| DEPLOYMENT_OPERATIONS.md | Menentukan prosedur deployment |
+| GitHub Issues/Projects & PRD.md | Menentukan urutan pengembangan |
 | AGENTS.md | Memberikan instruksi teknis kepada AI coding assistant |
 
 Dokumen berikutnya harus mengikuti keputusan yang telah ditetapkan pada TECH_STACK.md.
