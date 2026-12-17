@@ -3,10 +3,10 @@
 > **Tagline:** The Intelligence Behind Every Vehicle.  
 > **Product descriptor:** Global Automotive Intelligence Platform  
 > **Product category:** Automotive Technology & Intelligence  
-> **Document version:** 0.3 — Consolidated Draft  
-> **Document status:** Draft for final review  
+> **Document version:** 0.4 — Technical Alignment Revision  
+> **Document status:** Revised Draft — Pending Review  
 > **Document language:** Bahasa Indonesia  
-> **Last updated:** 13 December 2026
+> **Last updated:** 16 December 2026
 
 ---
 
@@ -24,7 +24,8 @@ Dokumen ini merupakan versi konsolidasi dari delapan bagian dokumentasi PRD yang
 - **Target berstatus proposed/initial:** merupakan sasaran perencanaan yang masih harus dibuktikan melalui implementasi dan pengujian.
 - **Open Decision:** merupakan topik yang belum diputuskan secara final. Jangan menganggapnya sebagai spesifikasi yang sudah disetujui.
 - **Prioritas P0–P3:** menentukan urutan implementasi, bukan menghapus modul dari cakupan jangka panjang.
-- **Dokumen teknis lain:** menjabarkan bagaimana kebutuhan PRD dirancang dan diwujudkan. PRD tidak menggantikan DESIGN.md, ARCHITECTURE.md, DATA_MODEL.md, API_SPEC.md, SECURITY.md, atau TESTING.md.
+- **Dokumen teknis lainnya:** menjabarkan bagaimana kebutuhan produk dirancang dan diwujudkan. PRD tidak menggantikan `DESIGN.md`, `TECH_STACK.md`, `ARCHITECTURE.md`, `DATA_MODEL.md`, `SYSTEM_ARCHITECTURE.md`, `API_SPECIFICATION.md`, `AI_SYSTEM_DESIGN.md`, `SECURITY_ARCHITECTURE.md`, `TESTING_STRATEGY.md`, `DEVELOPMENT_GUIDELINES.md`, atau `DEPLOYMENT_OPERATIONS.md`.
+- **AI Agent Instructions:** `AGENTS.md` memberikan instruksi operasional kepada AI coding assistant. Dokumen tersebut tidak menggantikan atau mengubah keputusan produk dan teknis yang telah disetujui.
 
 ### Document Governance Summary
 
@@ -237,7 +238,11 @@ Seluruh fitur harus mengikuti hak akses, aturan bisnis, batasan data, dan NFR ya
 
 **Tujuan:** Menyediakan simulasi performa kendaraan berdasarkan model perhitungan dan parameter yang transparan.
 
-- **FR-011 — Simulation Type & Session Setup:** Sistem menyediakan jenis simulasi yang tersedia dan memungkinkan pengguna memulai sesi dengan konfigurasi yang sesuai.
+- **FR-011 — Simulation Modes & Session Setup:** Sistem menyediakan pilihan mode balapan yang mencakup:
+  - **Balanced Class Race:** balapan dengan pengelompokan kelas kendaraan dan aturan keseimbangan yang terstruktur. Kendaraan mengikuti klasifikasi serta ketentuan kelas yang ditentukan sistem.
+  - **Custom Race:** balapan dengan pemilihan kendaraan dan konfigurasi yang lebih bebas tanpa kewajiban mengikuti batasan kelas Balanced Class Race.
+  
+  Kedua mode memungkinkan pengguna mengatur sesi, memilih kendaraan, serta menetapkan parameter yang didukung. Sistem tetap melakukan validasi input dan menjaga konsistensi model simulasi. Jenis simulasi yang tersedia dapat berkembang secara bertahap berdasarkan prioritas pengembangan.
 - **FR-012 — Vehicle Selection & Configuration:** Sistem memungkinkan pemilihan kendaraan serta konfigurasi yang diperlukan. Data yang tidak cukup harus ditangani melalui validasi atau asumsi yang dinyatakan.
 - **FR-013 — Drag Race Simulation:** Simulasi awal memprioritaskan drag race dua kendaraan dengan standing start dan jarak quarter-mile 402,336 meter pada kondisi standar yang didefinisikan. Driver reaction time tidak termasuk pada baseline awal.
 - **FR-014 — Simulation Parameters & Conditions:** Sistem mengelola parameter kendaraan dan kondisi simulasi yang didukung. Input harus divalidasi dan asumsi kondisi harus dapat diketahui.
@@ -388,7 +393,7 @@ Non-Functional Requirements (NFR) menetapkan kualitas dan karakteristik operasio
 - **NFR-002 — Availability & Uptime:** Sistem harus meminimalkan downtime, mendukung monitoring, pemeliharaan terencana, isolasi gangguan, dan pemulihan layanan. Target awal availability bulanan yang diusulkan 99,5%; arah jangka panjang 99,9%. Definisi perhitungan dan pengecualian maintenance perlu ditetapkan.
 - **NFR-003 — Scalability:** Sistem harus dapat berkembang mengikuti pertumbuhan pengguna, data, media, dan komputasi. Baseline pengujian awal yang diusulkan adalah minimal 100 concurrent active users pada skenario umum. Angka ini merupakan target uji awal, bukan batas maksimum pengguna.
 - **NFR-004 — Reliability & Resilience:** Sistem menangani kesalahan tanpa menjatuhkan seluruh platform, menggunakan timeout, retry yang aman, fallback, dan error handling yang konsisten. Operasi yang sensitif terhadap duplikasi harus memiliki pengendalian yang sesuai.
-- **NFR-005 — Security:** Terapkan komunikasi terenkripsi, perlindungan data tersimpan, hashing password yang aman, autentikasi, otorisasi backend, least privilege, validasi input, keamanan upload, rate limiting, pengelolaan dependensi, secret management, logging, serta audit aktivitas penting. Detail implementasi berada di SECURITY.md.
+- **NFR-005 — Security:** Terapkan komunikasi terenkripsi, perlindungan data tersimpan, hashing password yang aman, autentikasi, otorisasi backend, least privilege, validasi input, keamanan upload, rate limiting, pengelolaan dependensi, secret management, logging, serta audit aktivitas penting. Detail implementasi mengikuti `SECURITY_ARCHITECTURE.md`.
 - **NFR-006 — Privacy & Data Protection:** Kumpulkan data yang diperlukan saja; batasi akses berdasarkan tujuan dan izin; sediakan mekanisme pembaruan/penghapusan sesuai kebijakan; tetapkan retensi; minimalkan data sensitif dalam log; dan evaluasi privasi pada integrasi eksternal.
 - **NFR-007 — Data Integrity & Quality:** Jaga identitas dan relasi kendaraan, satuan, konteks tahun/pasar/varian, sumber, status verifikasi, serta penanganan data kosong dan konflik. Bedakan measured, calculated, simulated, estimated, unknown, unavailable, dan not applicable ketika relevan.
 - **NFR-008 — Usability & Accessibility:** Navigasi harus jelas; informasi memiliki hierarki; pengguna pemula dapat memahami fungsi utama; pesan error dan validasi mudah dipahami; elemen interaktif memiliki label/feedback; dan akses keyboard/kontras dipertimbangkan.
@@ -396,7 +401,7 @@ Non-Functional Requirements (NFR) menetapkan kualitas dan karakteristik operasio
 - **NFR-010 — Maintainability & Modularity:** Struktur kode terorganisasi dengan pemisahan tanggung jawab; komponen yang dapat digunakan ulang dikelola konsisten; standar penamaan, dokumentasi, version control, code review, pengujian, dan pengelolaan dependensi diterapkan.
 - **NFR-011 — Observability & Monitoring:** Mendukung structured logging, monitoring performa, error, penggunaan sumber daya, kesehatan layanan, dan alert untuk masalah operasional. Log dilindungi dan tidak memuat informasi sensitif yang tidak diperlukan.
 - **NFR-012 — Backup & Disaster Recovery:** Data penting memiliki backup yang aman, mekanisme restore, serta pengujian pemulihan berkala. RPO dan RTO belum ditetapkan dan akan ditentukan berdasarkan risiko serta kemampuan infrastruktur.
-- **NFR-013 — Interoperability & API Consistency:** API memiliki struktur request/response, dokumentasi, error format, validasi, kontrol akses, dan strategi kompatibilitas yang konsisten. Detail kontrak API berada di API_SPEC.md.
+- **NFR-013 — Interoperability & API Consistency:** API menggunakan standar REST dengan pertukaran data JSON, versioning, dokumentasi OpenAPI, struktur request/response, error handling, validasi, dan kontrol akses yang konsisten. Baseline API menggunakan prefix `/api/v1/`. Detail kontrak dan implementasi mengikuti `API_SPECIFICATION.md`.
 - **NFR-014 — Localization & Internationalization:** Struktur aplikasi mendukung Bahasa Indonesia dan Inggris serta penambahan bahasa; format lokal dan istilah teknis dijaga; kode dan identitas kendaraan tetap stabil.
 - **NFR-015 — Testability & Quality Assurance:** Mendukung unit, integration, end-to-end, performance/load, dan security testing sesuai kebutuhan. Fitur memiliki test cases, bug tracking, dokumentasi hasil, dan tidak dinyatakan selesai bila kriteria penerimaan penting belum terpenuhi.
 
@@ -430,7 +435,7 @@ Target di atas bukan jaminan SLA dan harus dievaluasi melalui pengujian dengan k
 - **BR-008 — AI Accuracy & Responsible Information:** AI tidak boleh mengarang spesifikasi/fakta, harus menyatakan keterbatasan, menggunakan konteks/sumber bila tersedia, serta tidak menggantikan calculation engine deterministik.
 - **BR-009 — Image Recognition & Media Interpretation:** Hasil analisis visual dapat berupa kemungkinan, bukan verifikasi resmi atau diagnosis tanpa bukti memadai. Penyimpanan dan penggunaan gambar mengikuti privasi serta lisensi.
 - **BR-010 — Vehicle Comparison Consistency:** Perbandingan memperhatikan model, generasi, varian, tahun, konfigurasi, pasar, satuan, serta definisi. Kesimpulan harus memiliki kriteria dan tidak membuat “pemenang mutlak” tanpa konteks.
-- **BR-011 — Simulation Integrity:** Simulasi merupakan hasil model, bukan pengukuran langsung. Parameter, kondisi, asumsi, dan versi model harus diketahui. Replay tidak mengubah hasil kalkulasi.
+- **BR-011 — Simulation Integrity:** Simulasi merupakan hasil model, bukan pengukuran langsung. Parameter, kondisi, asumsi, dan versi model harus diketahui. Balanced Class Race menerapkan aturan kelas/keseimbangan yang ditentukan sistem, sedangkan Custom Race memungkinkan konfigurasi balapan yang lebih bebas. Kedua mode tetap menggunakan model perhitungan yang tervalidasi. Replay tidak mengubah hasil kalkulasi.
 - **BR-012 — User Data & Personal Garage:** Data personal dipisahkan dari data kendaraan utama. Status favorit, diinginkan, digunakan, dan dimiliki dibedakan. Catatan pengguna tidak mengubah spesifikasi standar.
 - **BR-013 — User Privacy & Data Ownership:** Akses data personal dibatasi; pengumpulan berdasarkan kebutuhan; pengguna memiliki mekanisme pengelolaan data sesuai kebijakan.
 - **BR-014 — Authentication, Role & Permission:** Guest, registered user, administrator, developer, dan tester memiliki hak berbeda. Semua tindakan yang dilindungi diperiksa di backend dengan prinsip least privilege.
@@ -446,11 +451,11 @@ Target di atas bukan jaminan SLA dan harus dievaluasi melalui pengujian dengan k
 - **CON-001 — Scope Limitation:** TORQMETRA bukan direktori semua jenis transportasi atau kendaraan berat; fokusnya sesuai cakupan kendaraan roda empat.
 - **CON-002 — Data Availability:** Tidak semua spesifikasi kendaraan tersedia atau dapat diverifikasi. Tingkat kelengkapan berbeda berdasarkan merek, generasi, varian, pasar, dan periode.
 - **CON-003 — External Data & Licensing:** Informasi atau media yang tersedia secara publik tidak otomatis boleh disalin atau didistribusikan. Lisensi dan ketentuan penggunaan harus diperiksa.
-- **CON-004 — AI Dependency:** AI dapat bergantung pada provider, model, API, biaya, dan ketersediaan eksternal. Provider/model final belum dipilih.
+- **CON-004 — Local AI Runtime & Model Dependency:** Sistem AI menggunakan pendekatan local-first melalui Ollama. TORQMETRA tidak bergantung pada AI API berbayar. Nama, versi, kemampuan, dan konfigurasi model teks serta vision masih harus dievaluasi. Kualitas dan kecepatan AI dipengaruhi kemampuan hardware serta ketersediaan runtime lokal.
 - **CON-005 — Simulation Accuracy:** Akurasi dipengaruhi kelengkapan input, parameter, asumsi, serta model. Hasil tidak boleh diklaim sebagai replika sempurna dunia nyata.
 - **CON-006 — Device & Browser Capability:** 3D, image recognition, dan simulasi dipengaruhi perangkat, browser, jaringan, serta kapasitas komputasi.
-- **CON-007 — Infrastructure & Cost:** Kapasitas dan performa dibatasi kemampuan serta biaya infrastruktur; scaling harus mempertimbangkan efisiensi.
-- **CON-008 — Technology Flexibility:** Bahasa, framework, database, cloud, dan AI provider belum seluruhnya dikunci di PRD; keputusan teknis dijelaskan di dokumentasi arsitektur.
+- **CON-007 — Infrastructure & Cost:** Infrastruktur dan layanan pendukung harus mengutamakan software serta layanan gratis atau self-hosted yang telah disetujui. Sistem tidak boleh memiliki ketergantungan wajib pada managed database berbayar, managed storage berbayar, AI API berbayar, paid cloud GPU, paid monitoring service, atau CI runner berbayar. Biaya perangkat keras, listrik, koneksi internet, dan domain dapat tetap diperlukan. Setiap kebutuhan layanan berbayar harus dievaluasi dan mendapat persetujuan terlebih dahulu.
+- **CON-008 — Approved Technology Baseline:** Baseline bahasa, framework, database, ORM, AI runtime, storage, infrastruktur, dan teknologi pendukung telah ditetapkan dalam `TECH_STACK.md`. Pengembangan harus mengikuti teknologi yang disetujui. Perubahan atau penambahan teknologi tidak boleh dilakukan secara sepihak dan harus melalui evaluasi serta persetujuan.
 - **CON-009 — Monetization Uncertainty:** Model bisnis, harga, paket, payment gateway, refund, dan kebijakan monetisasi belum final.
 - **CON-010 — Implementation Phasing:** Fitur tidak harus tersedia dalam satu rilis; implementasi mengikuti prioritas, dependensi, kapasitas, dan pengujian.
 
@@ -542,15 +547,16 @@ Target di atas bukan jaminan SLA dan harus dievaluasi melalui pengujian dengan k
 
 ### UF-008 — Race & Performance Simulation
 
-1. Pengguna membuka Simulator dan memilih jenis simulasi.
-2. Pengguna memilih kendaraan serta konfigurasi.
-3. Sistem memvalidasi input dan parameter.
-4. Pengguna menetapkan kondisi yang didukung.
-5. Calculation engine menjalankan simulasi.
-6. Sistem menampilkan hasil, telemetry, dan replay bila tersedia.
-7. Pengguna dapat menyimpan hasil sesuai hak akses.
+1. Pengguna membuka Simulator dan memilih mode balapan: Balanced Class Race atau Custom Race.
+2. Untuk Balanced Class Race, sistem menerapkan kelas kendaraan dan aturan keseimbangan yang tersedia. Untuk Custom Race, pengguna dapat memilih kendaraan serta konfigurasi dengan batasan kelas yang lebih bebas.
+3. Pengguna memilih jenis simulasi, kendaraan, serta konfigurasi yang diperlukan.
+4. Sistem memvalidasi input, kelas, dan parameter sesuai mode yang dipilih.
+5. Pengguna menetapkan kondisi yang didukung.
+6. Calculation engine menjalankan simulasi.
+7. Sistem menampilkan hasil, telemetry, dan replay bila tersedia.
+8. Pengguna dapat menyimpan hasil sesuai hak akses.
 
-**Alternatif:** data tidak cukup, input tidak valid, proses gagal, atau asumsi/estimasi harus dijelaskan.
+**Alternatif:** data tidak cukup, kendaraan tidak memenuhi ketentuan kelas, input tidak valid, proses gagal, atau asumsi/estimasi harus dijelaskan.
 
 ### UF-009 — Automotive Learning
 
@@ -761,7 +767,7 @@ Fondasi teknis kemampuan lintas platform dapat disiapkan lebih awal.
 - Encyclopedia harus memiliki identitas dan struktur data sebelum modul lain menggunakannya.
 - Access Management menjadi fondasi autentikasi dan permission bagi fitur personal serta administratif.
 - Administration mendukung pengelolaan data dan konten berkelanjutan.
-- AI membutuhkan data dan integrasi provider yang dikelola secara aman.
+- AI membutuhkan data pengetahuan yang relevan serta model lokal melalui Ollama yang dikelola secara aman.
 - Comparison membutuhkan spesifikasi konsisten.
 - Workspace membutuhkan autentikasi dan integrasi aktivitas dari modul lain.
 - Simulator membutuhkan data, parameter, model fisika, dan calculation engine yang dapat diuji.
@@ -791,7 +797,9 @@ Prinsip pelaksanaan:
 
 ## 6.6 Timeline Considerations
 
-Tanggal rilis dan durasi fase belum ditetapkan. Timeline harus mempertimbangkan kemampuan tim, detail scope, kompleksitas, kesiapan data/aset, teknologi, integrasi eksternal, testing, serta biaya infrastruktur. Milestone, sprint, dan release akan dirinci di IMPLEMENTATION_PLAN.md.
+Tanggal rilis dan durasi fase belum ditetapkan. Timeline harus mempertimbangkan kemampuan tim, detail scope, kompleksitas, kesiapan data/aset, teknologi, integrasi eksternal, testing, serta kapasitas infrastruktur. Tahapan P0–P3 menjadi roadmap utama pengembangan TORQMETRA. Ketika implementasi dimulai, rincian pekerjaan, milestone, sprint, dan bug tracking dapat dikelola melalui GitHub Issues atau GitHub Projects sesuai kebutuhan.
+
+Tidak diperlukan dokumen rencana implementasi terpisah pada tahap ini. Perubahan terhadap urutan fase atau ruang lingkup milestone harus mengikuti proses change management.
 
 ---
 
@@ -872,19 +880,19 @@ Keputusan rilis mempertimbangkan kesesuaian FR, AC, hasil testing, bug/risiko, B
 
 ## 8.1 Open Decisions
 
-Daftar berikut mencatat topik yang belum diputuskan secara final. Keputusan dapat diselesaikan bertahap sesuai prioritas dan dependensi.
+Daftar berikut mencatat topik yang masih memerlukan pembahasan, evaluasi, atau keputusan lebih lanjut. Keputusan yang sudah memiliki baseline tetap dapat disempurnakan melalui proses perubahan terkontrol.
 
 - **OD-001 — Vehicle Taxonomy & Classification:** struktur klasifikasi final; hubungan body type, segment, use, capability, powertrain, drivetrain; kategori tumpang tindih; prototype/motorsport; pickup/minivan/utility.
-- **OD-002 — Automotive Data Schema:** Common Vehicle Information final; spesifikasi per powertrain; dimensi, berat, performa, chassis, fitur/keselamatan; relasi model/generasi/varian/tahun/pasar; missing/conflict/alias.
+- **OD-002 — Automotive Data Refinement:** baseline entitas dan relasi utama telah disusun dalam `DATA_MODEL.md`. Penyempurnaan lebih lanjut mencakup detail taxonomy, kelengkapan field spesifikasi, pengelompokan atribut, sumber data, serta penanganan kasus khusus dan data yang belum lengkap. Perubahan struktur harus mengikuti change management.
 - **OD-003 — Data Sources & Verification:** kredibilitas dan prioritas sumber; workflow verifikasi; konflik; pembaruan; atribusi, lisensi, dan penggunaan eksternal.
-- **OD-004 — AI Provider & Architecture:** provider/model; retrieval dan grounding; image recognition; batas penggunaan, biaya, kuota; evaluasi akurasi dan keamanan.
+- **OD-004 — AI Models, Retrieval & Evaluation:** pemilihan model lokal melalui Ollama, model teks dan vision, versi model, konfigurasi inference, kebutuhan hardware, metode context retrieval, evaluasi akurasi, kualitas bahasa, keamanan, serta batas penggunaan resource.
 - **OD-005 — Simulator Physics & Calculation:** formula Drag Race; parameter kendaraan/kondisi; estimasi tenaga/torsi/traksi/hambatan/akselerasi; validasi; Circuit Race; telemetry dan replay.
 - **OD-006 — 3D Assets & Media:** format; tingkat detail; sumber/pembuatan aset; lisensi; storage dan optimasi; fallback perangkat.
-- **OD-007 — Roles & Permission Matrix:** role final; izin per role; kewenangan administrator/developer/tester; guest/registered; akses internal dan testing.
+- **OD-007 — Roles & Permission Matrix:** penetapan permission final untuk Guest, Registered User, Administrator, Developer, Tester, dan role tambahan apabila memang diperlukan. Matriks akses, kewenangan administratif, ownership, entitlement, serta akses internal masih perlu diperinci. Istilah role tambahan yang muncul dalam rancangan teknis tidak dianggap sebagai role resmi sebelum disetujui.
 - **OD-008 — Subscription & Monetization:** paket Free/Premium; entitlement; kuota; harga/periode; payment provider; pembatalan/refund.
 - **OD-009 — Privacy & Retention:** data personal; retensi; penghapusan akun; gambar/file; penggunaan data untuk analitik/AI; integrasi eksternal.
-- **OD-010 — Infrastructure & Deployment:** hosting/cloud; arsitektur deployment; database/storage; backup/DR; monitoring/logging; environment dev/test/staging/production; biaya dan scaling.
-- **OD-011 — API & Integration Standards:** desain API; autentikasi; request/response; error handling; versioning; integrasi internal/eksternal.
+- **OD-010 — Infrastructure & Deployment Configuration:** baseline sistem operasi, container, reverse proxy, database, storage, AI runtime, backup, dan monitoring telah ditentukan. Detail yang masih terbuka mencakup spesifikasi hardware/server, domain dan DNS, konfigurasi jaringan, kapasitas penyimpanan, lokasi backup, frekuensi serta retensi backup, monitoring operasional, RPO, dan RTO.
+- **OD-011 — API Contract Refinement:** baseline REST/JSON, OpenAPI, dan prefix `/api/v1/` telah ditentukan dalam `API_SPECIFICATION.md`. Detail kontrak setiap endpoint, request/response schema, pagination, filtering, authentication/session integration, error handling, serta kompatibilitas API masih dapat disempurnakan.
 - **OD-012 — Performance & Operational Targets:** validasi target performa/kapasitas; availability; RPO/RTO; monitoring/alert; optimasi biaya dan sumber daya.
 
 ## 8.2 Decision Management
@@ -916,23 +924,51 @@ Keputusan yang disetujui menjadi acuan sampai ada perubahan resmi.
 
 ## 8.3 Documentation Structure
 
-Dokumentasi utama repository yang direncanakan:
+Dokumentasi utama repository TORQMETRA terdiri dari 14 file dengan tanggung jawab sebagai berikut.
+
+### Product & Experience
 
 | Document | Purpose |
 |---|---|
-| `README.md` | Identitas proyek, gambaran produk, dan informasi awal repository |
-| `PRD.md` | Kebutuhan, ruang lingkup, aturan, dan persyaratan produk |
-| `DESIGN.md` | UI/UX, design system, layout, dan interaksi |
-| `ARCHITECTURE.md` | Arsitektur sistem dan keputusan teknologi |
-| `DATA_MODEL.md` | Entitas, relasi, dan skema data/database |
-| `API_SPEC.md` | Kontrak dan spesifikasi API |
-| `SECURITY.md` | Kebijakan serta persyaratan keamanan |
-| `TESTING.md` | Strategi pengujian dan quality assurance |
-| `IMPLEMENTATION_PLAN.md` | Tahapan implementasi, milestone, dan rencana pengerjaan |
+| `README.md` | Identitas, gambaran umum, dan informasi awal proyek |
+| `PRD.md` | Visi, ruang lingkup, kebutuhan, aturan bisnis, dan persyaratan produk |
+| `DESIGN.md` | Identitas visual, UI/UX, design system, layout, dan interaksi |
 
-Dokumen pendukung dapat ditambahkan, misalnya `DATA_SOURCES.md`, `ASSET_LICENSES.md`, dan `DEPLOYMENT.md`.
+### Technical Foundation
 
-Di Notion, materi PRD dapat dibagi menjadi beberapa page untuk memudahkan proses pembahasan. Untuk repository, substansi utama dikonsolidasikan ke dalam satu `PRD.md` yang ringkas, terstruktur, dan dapat menjadi konteks bagi manusia maupun AI coding assistant. Detail teknis tetap diletakkan di dokumen yang sesuai agar PRD tidak berubah menjadi spesifikasi implementasi.
+| Document | Purpose |
+|---|---|
+| `TECH_STACK.md` | Teknologi dan dependency yang disetujui |
+| `ARCHITECTURE.md` | Arsitektur aplikasi dan keputusan arsitektur |
+| `DATA_MODEL.md` | Entitas, relasi, dan struktur data/database |
+| `SYSTEM_ARCHITECTURE.md` | Struktur sistem, modul, integrasi, dan interaksi komponen |
+| `API_SPECIFICATION.md` | Standar dan kontrak komunikasi API |
+| `AI_SYSTEM_DESIGN.md` | Arsitektur AI, model lokal, retrieval, dan evaluasi |
+
+### Engineering & Operations
+
+| Document | Purpose |
+|---|---|
+| `SECURITY_ARCHITECTURE.md` | Persyaratan keamanan aplikasi dan infrastruktur |
+| `TESTING_STRATEGY.md` | Strategi pengujian dan quality assurance |
+| `DEVELOPMENT_GUIDELINES.md` | Standar coding dan workflow pengembangan |
+| `DEPLOYMENT_OPERATIONS.md` | Deployment, operasional, monitoring, backup, dan recovery |
+
+### AI Agent Instructions
+
+| Document | Purpose |
+|---|---|
+| `AGENTS.md` | Instruksi, batasan, dan workflow bagi AI coding assistant |
+
+Seluruh dokumen saling melengkapi dan tidak boleh memiliki keputusan yang bertentangan.
+
+`README.md` menjadi pintu masuk repository. `PRD.md` menjadi acuan kebutuhan produk. Dokumen teknis menjadi acuan implementasi sesuai tanggung jawabnya, sedangkan `AGENTS.md` mengatur perilaku dan batas kerja AI coding assistant.
+
+`AGENTS.md` tidak menggantikan spesifikasi produk maupun dokumen teknis. Apabila terjadi konflik, keputusan produk dan teknis yang telah disetujui harus menjadi acuan, dan konflik perlu dilaporkan serta diselesaikan melalui change management.
+
+Di Notion, pembahasan dapat disimpan pada beberapa halaman agar proses perencanaan lebih mudah. Repository menyimpan dokumen utama yang telah dikonsolidasikan agar dapat digunakan bersama oleh manusia dan AI coding assistant.
+
+Dokumen tambahan hanya dibuat ketika memiliki kebutuhan dan tanggung jawab yang berbeda serta telah disetujui. Tidak semua rincian implementasi harus menjadi file Markdown baru.
 
 ## 8.4 Documentation Consistency
 
@@ -1012,8 +1048,15 @@ Pengembangan dilakukan melalui P0–P3: fondasi platform, pengalaman inti dan in
 
 ## Appendix B — Document Status Notes
 
-- Dokumen ini adalah konsolidasi PRD 8 bagian untuk ditinjau sebagai satu file.
-- Target angka pada bagian NFR masih berstatus usulan perencanaan dan perlu divalidasi.
-- Open Decisions tetap terbuka sampai ada keputusan eksplisit.
-- Detail taxonomy kendaraan, skema spesifikasi, role-permission matrix, model AI, formula simulator, monetisasi, dan infrastruktur belum seluruhnya final.
+- Dokumen ini merupakan konsolidasi PRD yang sebelumnya dikembangkan dalam delapan bagian di Notion.
+- Versi 0.4 merupakan revisi penyelarasan terhadap dokumentasi teknis TORQMETRA yang telah disusun.
+- Target angka pada bagian NFR masih berstatus usulan perencanaan dan perlu divalidasi melalui pengujian.
+- Baseline teknologi telah ditetapkan dalam `TECH_STACK.md`. Perubahan harus mengikuti proses persetujuan.
+- Local AI runtime melalui Ollama telah ditetapkan. Nama dan versi model teks maupun vision belum diputuskan.
+- Baseline entitas serta relasi data telah didokumentasikan dalam `DATA_MODEL.md`, dengan penyempurnaan berikutnya mengikuti change management.
+- Standar dasar API telah ditetapkan melalui REST/JSON, OpenAPI, dan `/api/v1/`.
+- Baseline deployment telah ditetapkan, sedangkan detail hardware, domain, kapasitas, backup, RPO, dan RTO masih memerlukan penetapan.
+- Open Decisions tetap terbuka sampai ada keputusan eksplisit yang disetujui.
+- Detail taxonomy kendaraan, sumber data, model AI, formula simulator, lisensi aset 3D, matriks role-permission, monetisasi, privacy/retention, dan target operasional masih memerlukan pembahasan sesuai prioritas.
 - Penomoran requirement di file konsolidasi menggunakan rentang FR-001 sampai FR-101 agar unik secara global.
+- Prioritas P0–P3 merupakan roadmap bertahap dan bukan komitmen tanggal rilis.
