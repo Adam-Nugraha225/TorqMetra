@@ -1,0 +1,17 @@
+{
+  "name": "torqmetra",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=26.0.0 <27.0.0",
+    "pnpm": ">=12.0.0"
+  },
+  "scripts": {
+    "db:config": "docker compose --env-file .env -f infra/docker/docker-compose.dev.yml config",
+    "db:up": "docker compose --env-file .env -f infra/docker/docker-compose.dev.yml up -d",
+    "db:down": "docker compose --env-file .env -f infra/docker/docker-compose.dev.yml down",
+    "db:logs": "docker compose --env-file .env -f infra/docker/docker-compose.dev.yml logs -f postgres",
+    "db:ps": "docker compose --env-file .env -f infra/docker/docker-compose.dev.yml ps"
+  }
+}
