@@ -12,6 +12,9 @@
     "db:up": "docker compose --env-file .env -f infra/docker/docker-compose.dev.yml up -d",
     "db:down": "docker compose --env-file .env -f infra/docker/docker-compose.dev.yml down",
     "db:logs": "docker compose --env-file .env -f infra/docker/docker-compose.dev.yml logs -f postgres",
-    "db:ps": "docker compose --env-file .env -f infra/docker/docker-compose.dev.yml ps"
+    "db:ps": "docker compose --env-file .env -f infra/docker/docker-compose.dev.yml ps",
+    "api:dev": "pnpm --filter @torqmetra/api start:dev",
+    "api:build": "pnpm --filter @torqmetra/api build",
+    "api:test": "pnpm --filter @torqmetra/api test"
   }
 }
